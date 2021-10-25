@@ -10,7 +10,7 @@ The following communication diagram illustrates the main success scenario of our
 3. Finally, by monitoring an individual's progress, the Tutor learns more about the learner and can over time offer a better educational experience.
 
 # Content Model
-The [content model](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/ContentModel) is charged with structuring and storing the learning objects that describe concepts from the quality code engineering domain. These include textual descriptions, images, videos, coding exercises, etc. related to concepts such as cohesion, coupling, good naming, etc. The diagram below models a subset of our content model.
+The [content model](https://github.com/Clean-CaDET/tutor/tree/master/src/Tutor.Core/ContentModel) is charged with structuring and storing the learning objects that describe concepts from the quality code engineering domain. These include textual descriptions, images, videos, coding exercises, etc. related to concepts such as cohesion, coupling, good naming, etc. The diagram below models a subset of our content model.
 
 [[/images/architecture/tutor-content-model.png|"Overview of the Content Model"]]
 
@@ -28,7 +28,7 @@ Each _LearningObject_ presents a snippet of educational content such as a textua
 Our learning objects (LOs) can roughly be divided into two categories, based on the learner's interaction method - passive (i.e., _Text_, _Image_, _Video_) and interactive (i.e., _Question_, _ArrangeTask_, _Challenge_). The passive LOs are data structures, while the interactive LOs contain logic for evaluating the correctness and providing feedback for any submissions the learner makes.
 
 ### Challenges
-[Challenges](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/ContentModel/LearningObjects/Challenges) are interactive exercises that provide a training ground for real-world refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository). The following communication diagram illustrates the basic flow.
+[Challenges](https://github.com/Clean-CaDET/tutor/tree/master/src/Tutor.Core/ContentModel/LearningObjects/Challenges) are interactive exercises that provide a training ground for real-world refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository). The following communication diagram illustrates the basic flow.
 
 [[/images/architecture/tutor-challenge-flow.png|"Challenge Flow"]]
 
@@ -39,23 +39,23 @@ Our learning objects (LOs) can roughly be divided into two categories, based on 
 5. The evaluation outcome is returned to the plugin and displayed there.
 
 ## Populating Your Own Content Model
-Currently, the platform offers [three clean code lectures in Serbian](https://github.com/Clean-CaDET/platform/blob/master/SmartTutor/Database/Scripts/all.sql), and a [a single lecture in English](https://github.com/Clean-CaDET/platform/blob/master/SmartTutor/Database/Scripts/all%20-%20ENG.sql).
+Currently, the platform offers [three clean code lectures in Serbian](https://github.com/Clean-CaDET/tutor/blob/master/src/Tutor.Infrastructure/Database/Scripts/all.sql), and a [a single lecture in English](https://github.com/Clean-CaDET/tutor/blob/master/src/Tutor.Infrastructure/Database/Scripts/all%20-%20ENG.sql).
 
 By following the structure of the SQL script, educators can define their lectures and learning objects.
 
 # Learner Model
-The [learner model](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/LearnerModel) hosts information related to the user. This includes an estimate of the user's current knowledge (discovered through progress tracking, testing, and event sourcing) and their personality traits (discovered through behavior patterns and grading of learning objects).
+The [learner model](https://github.com/Clean-CaDET/tutor/tree/master/src/Tutor.Core/LearnerModel) hosts information related to the user. This includes an estimate of the user's current knowledge (discovered through progress tracking, testing, and event sourcing) and their personality traits (discovered through behavior patterns and grading of learning objects).
 
 ### VARK
 Currently, the platform supports the [VARK](https://vark-learn.com/) learning preferences, modeling the visual, aural, read/write, and kinesthetic scores of the learner. Upon registration, the learner submits their VARK score, which enables the Instructor model to offer the most suitable objects based on these preferences.
 
 # Instructor Model
-The glue that defines the Tutor's output is the [instructor model](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/InstructorModel/Instructors), where we use recommender systems to build knowledge nodes of learning objects that best suit the user. The knowledge-based RS contains rules for constructing knowledge nodes following effective learning strategies (i.e., _[Make it Stick](https://www.amazon.com/Make-Stick-Science-Successful-Learning/dp/0674729013)_) and adhering to learning preferences (i.e., the VARK model).
+The glue that defines the Tutor's output is the [instructor model](https://github.com/Clean-CaDET/platform/tree/master/src/Tutor.Core/InstructorModel/Instructors), where we use recommender systems to build knowledge nodes of learning objects that best suit the user. The knowledge-based RS contains rules for constructing knowledge nodes following effective learning strategies (i.e., _[Make it Stick](https://www.amazon.com/Make-Stick-Science-Successful-Learning/dp/0674729013)_) and adhering to learning preferences (i.e., the VARK model).
 
 To support a flexible design that can be easily expanded, the recommenders are defined behind the IInstructor interface. Multiple instructors are coordinated by the HybridInstructor class that also implements this interface.
 
 # Progress Model
-The [progress model](https://github.com/Clean-CaDET/platform/tree/master/SmartTutor/ProgressModel) tracks the learner's progress while interacting with the Smart Tutor. It collects data that helps educators better define the learner's preferences and assess the overall quality of their learning objects. This includes:
+The [progress model](https://github.com/Clean-CaDET/platform/tree/master/src/Tutor.Core/ProgressModel) tracks the learner's progress while interacting with the Smart Tutor. It collects data that helps educators better define the learner's preferences and assess the overall quality of their learning objects. This includes:
 * The learner's feedback on particular learning objects. For example, when one student always downgrades images, they probably dislike this medium for delivering knowledge. On the other hand, when a particular image is downgraded by most students, it is probably of low quality and should be reworked.
 * The learner's submissions to interactive learning objects (i.e., questions, arrange tasks, challenges). Such data helps educators identify challenging and trivial questions based on the success rate, as well as the particular learner's perseverance (e.g., a learner that tries a challenge many time before viewing a solution).
 * The learner's progress through the knowledge nodes, identifying what the learner completed and what they have yet to access.
