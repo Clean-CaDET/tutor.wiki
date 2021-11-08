@@ -23,7 +23,7 @@ KCs define an acquired unit of cognitive function or mental structure that can b
 
 ### KC Relationships
 KCs vary in granularity and present a hierarchical structure (e.g., to master the broader skill of solving arithmetic equations, the learner needs to master the addition, subtraction, multiplication, and division KCs). Other relations among KCs exist, such as prerequisite relationships (Pelánek, 2021). The image below illustrates a few KCs from the domain of clean code analysis and refactoring, where the yellow lines denote a hierarchical relationship, while the blue line denotes a prerequisite.
-
+[[/images/glossary/kc-example.png|"Example of refactoring KCs"]]
 The presented refactoring skills assume that each learner achieved sufficient mastery in many KCs not presented in the sample (i.e., to learn how to create clean code, learners must know how to code). Within a hierarchy of KC, a knowledge analysis for a particular course may focus only on a single level that lies just above the level at which novices have achieved mastery.
 
 ### KC Learning Engineering
