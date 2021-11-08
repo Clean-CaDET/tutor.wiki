@@ -24,8 +24,14 @@ The knowledge-learning-instruction (KLI) framework (Koedinger et al., 2012) spec
 ## Instructional Events (IEs)
 IEs are observable variations in the learning environment that cause learning events by introducing new knowledge or providing a different perspective on familiar knowledge. Examples of IEs include: statement of fact, definition of a rule, examples of a concept, case studies, metaphors, and anecdotes. IEs can be presented in many formats, like text, audio, video, image, or animation. They can vary in the time required to process them, from a brief paragraph of text to a comprehensive case study description.
 
+**Similar terms**:
+* Non-practice learning object (Churchill, 2007).
+
 ## Assessment Events (AEs)
 AEs are observable variations in the learning environment that require a submission from the learner. They evaluate the submission with the goal of inferring the learner's mastery of the related knowledge components. Examples of AEs include: multiple-choice questions, multiple-response questions, math problems, refactoring challenges. AEs can be instructional when they provide feedback.
+
+**Similar terms**:
+* Practice learning object (Churchill, 2007).
 
 ### Submission
 Each AE type defines the structure for the Submission the AE evaluates. The Submission contains all the information required by the AE to evaluate the learner's response to the AE. The submission can be evaluated for correctness and fluency (i.e., how fast was the learner able to solve the task). For multiple-response questions, a submission entails the set of marked responses (e.g., statements selected as true). For refactoring challenges, a submission includes the source code.
@@ -56,6 +62,7 @@ Tracing a learner's KC mastery (known as knowledge tracing) enables the ITS to r
 Learning is robust when it lasts over time (long-term retention), transfers to new situations that differ from the learning situation along various dimensions (e.g., material content, setting), or accelerates future learning in new situations. A general instructional goal is robust learning efficiency, where robust learning outcomes are achieved without requiring additional time.
 
 # References
+* Churchill, D., 2007. Towards a useful classification of learning objects. Educational Technology Research and Development, 55(5), pp.479-497.
 * Koedinger, K.R., Corbett, A.T. and Perfetti, C., 2012. The Knowledge‐Learning‐Instruction framework: Bridging the science‐practice chasm to enhance robust student learning. Cognitive science, 36(5), pp.757-798.
 * Pelánek, R., 2021. Adaptive, Intelligent, and Personalized: Navigating the Terminological Maze Behind Educational Technology. International Journal of Artificial Intelligence in Education, pp.1-23.
 * Shute, V. and Towle, B., 2003. Adaptive e-learning. Educational psychologist, 38(2), pp.105-114.
