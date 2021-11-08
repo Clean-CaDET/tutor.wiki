@@ -1,4 +1,4 @@
-Here we maintain the terminology of the [ubiquitous language](https://martinfowler.com/bliki/UbiquitousLanguage.html) used in our research and Clean CaDET Tutor. This page does not present a thorough overview of the terminology used in educational technologies (for that, see Pelánek (2021)).
+Here we maintain the terminology of the [ubiquitous language](https://martinfowler.com/bliki/UbiquitousLanguage.html) used in our research and Clean CaDET Tutor. This page does not present a thorough overview of the terminology used in educational technologies (for that, see Pelánek (2021)) and instead focuses only on the terminology relevant for our work.
 
 We describe the general meaning of each concept and note the sources which introduce or extensively describe the term. We also note synonyms or similar terms along with their notable source.
 
