@@ -9,7 +9,13 @@ An intelligent tutoring system (ITS) is an AI-based computer system that aims to
 * Adaptive E-learning Environment (Shute and Towle, 2003).
 
 ## Content Model
+TODO: Course, Unit, Learning Objective; KCs, IE, AE
 
+## Learner Model
+TODO: Mastery, other
+
+## Instructional Model
+TODO: ?
 
 # Knowledge-Learning-Instruction Framework
 The knowledge-learning-instruction (KLI) framework (Koedinger et al., 2012) specifies three taxonomies - kinds of knowledge, kinds of learning processes, and kinds of instructional choices - and dependencies between them - how kinds of knowledge constrain learning processes and how these processes constrain optimal instructional choices for producing [robust learning](#robust-learning-outcomes). The following image denotes the main elements of the KLI framework.
@@ -25,7 +31,7 @@ AEs are observable variations in the learning environment that require a submiss
 Each AE type defines the structure for the Submission the AE evaluates. The Submission contains all the information required by the AE to evaluate the learner's response to the AE. The submission can be evaluated for correctness and fluency (i.e., how fast was the learner able to solve the task). For multiple-response questions, a submission entails the set of marked responses (e.g., statements selected as true). For refactoring challenges, a submission includes the source code.
 
 ### Evaluation
-Each AE type defines the structure for the Evaluation that results from the AE's submission processing. This includes the correctness of the Submission, any instructional feedback or hints, and the correct solution. For multiple-response questions, this can include the set of correct responses and feedback for each response describing why it is or is not correct. For refactoring challenges, this can include a set of hints that highlight which areas of the code can be improved and a video lecture that describes the required refactorings and transforms the AE into an IE worked example.
+Each AE type defines the structure for the Evaluation that results from the AE's submission processing. This includes the correctness of the Submission, any instructional feedback or hints, and the correct solution. For multiple-response questions, this can include the set of correct responses and feedback for each response describing why it is or is not correct. For refactoring challenges, this can include a set of hints that highlight which areas of the code can be improved and a video lecture that describes the required refactorings and transforms the AE into an IE worked example (Sweller, 2020).
 
 ## Learning Events (LEs)
 LEs are unobservable processes that create changes in cognitive and brain states. LEs are influenced by the learner's existing knowledge (e.g., learning an advanced rule is difficult or impossible when the foundational rules have not been mastered). LEs create or refine knowledge components.
@@ -54,4 +60,5 @@ Learning is robust when it lasts over time (long-term retention), transfers to n
 * Pelánek, R., 2021. Adaptive, Intelligent, and Personalized: Navigating the Terminological Maze Behind Educational Technology. International Journal of Artificial Intelligence in Education, pp.1-23.
 * Shute, V. and Towle, B., 2003. Adaptive e-learning. Educational psychologist, 38(2), pp.105-114.
 * Sleeman, D. and Brown, J.S., 1982. Intelligent tutoring systems (pp. 345-pages). London: Academic Press.
+* Sweller, J., 2020. Cognitive load theory and educational technology. Educational Technology Research and Development, 68(1), pp.1-16.
 * VanLehn, K., 2011. The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems. Educational Psychologist, 46(4), pp.197-221.
