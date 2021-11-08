@@ -12,7 +12,7 @@ An intelligent tutoring system (ITS) is an AI-based computer system that aims to
 The knowledge-learning-instruction (KLI) framework (Koedinger et al., 2012) specifies three taxonomies (kinds of knowledge, kinds of learning processes, and kinds of instructional choices), and dependencies between them (how kinds of knowledge constrain learning processes and how these processes constrain optimal instructional choices for producing robust student learning).
 
 ## Robust learning outcomes
-Learning is robust when it lasts over time (long-term retention), transfers to new situations that differ from the learning situation along various dimensions (e.g., material content, setting), or accelerates future learning in new situations (Koedinger et al., 2012). A general instructional goal is robust learning efficiency, where robust learning outcomes are achieved without requiring more additional time.
+Learning is robust when it lasts over time (long-term retention), transfers to new situations that differ from the learning situation along various dimensions (e.g., material content, setting), or accelerates future learning in new situations (Koedinger et al., 2012). A general instructional goal is robust learning efficiency, where robust learning outcomes are achieved without requiring additional time.
 
 # References
 * Koedinger, K.R., Corbett, A.T. and Perfetti, C., 2012. The Knowledge‐Learning‐Instruction framework: Bridging the science‐practice chasm to enhance robust student learning. Cognitive science, 36(5), pp.757-798.
