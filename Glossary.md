@@ -19,10 +19,10 @@ IEs are observable variations in the learning environment that cause learning ev
 AEs are observable variations in the learning environment that require a submission from the learner. They evaluate the submission with the goal of inferring the learner's mastery of the related knowledge components. Examples of AEs include: multiple-choice questions, multiple-response questions, math problems, refactoring challenges. AEs can be instructional when they provide feedback.
 
 ### Submission
-Each AE type defines the structure for the Submission the AE evaluates. The Submission contains all the information required by the AE to evaluate the learner's response to the AE.  The submission can be evaluated for correctness and fluency (i.e., how fast was the learner able to solve the task).
+Each AE type defines the structure for the Submission the AE evaluates. The Submission contains all the information required by the AE to evaluate the learner's response to the AE. The submission can be evaluated for correctness and fluency (i.e., how fast was the learner able to solve the task).
 
 ### Evaluation
-Each AE type defines the structure for the Evaluation that results from the AE's submission processing. This includes the correctness of the Submission, any instructional feedback, and other information that can help the learner improve their knowledge component mastery.
+Each AE type defines the structure for the Evaluation that results from the AE's submission processing. This includes the correctness of the Submission, any instructional feedback or hints, and the correct solution.
 
 ## Learning Events (LEs)
 LEs are unobservable processes that create changes in cognitive and brain states. LEs are influenced by the learner's existing knowledge (e.g., learning an advanced rule is difficult or impossible when the foundational rules have not been mastered). LEs create or refine knowledge components.
