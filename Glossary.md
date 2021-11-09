@@ -8,7 +8,7 @@ An intelligent tutoring system (ITS) is an AI-based computer system that provide
 **Similar terms**:
 * Adaptive E-learning Environment (Shute and Towle, 2003).
 
-## Content Model
+## Content Model - TODO: Move to Home page after refactoring.
 The content model represents our take on the [KLI framework](#knowledge-learning-instruction-framework). While we focus on the clean code analysis and refactoring subject area, the model is generic and can support many subject areas.
 
 A Course covers the knowledge of a particular subject area and consists a set of closely-related Units. Each Unit encapsulates a cohesive set of [Knowledge Components](#knowledge-components-kcs), where the Unit's learning objective is associated with the top-most KC in the hierarchy.
