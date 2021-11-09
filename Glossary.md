@@ -22,7 +22,9 @@ TODO: Mastery, other
 TODO: ?
 
 # Knowledge-Learning-Instruction Framework
-The knowledge-learning-instruction (KLI) framework (Koedinger et al., 2012) specifies three taxonomies - kinds of knowledge, kinds of learning processes, and kinds of instructional choices. It also defines the dependencies between them - how kinds of knowledge constrain learning processes and how these processes constrain optimal instructional choices for producing [robust learning](#robust-learning-outcomes). The following image denotes the main elements of the KLI framework.
+The knowledge-learning-instruction (KLI) framework (Koedinger et al., 2012) specifies three taxonomies - kinds of knowledge, kinds of learning processes, and kinds of instructional choices. It also defines the dependencies between them - how kinds of knowledge constrain learning processes and how these processes constrain optimal instructional choices for producing [robust learning](#robust-learning-outcomes).
+
+The following image denotes the main elements of the KLI framework.
 [[/images/glossary/kli.png|"Overview of the KLI framework"]]
 
 ## Instructional Events (IEs)
@@ -51,6 +53,7 @@ KCs define an acquired unit of cognitive function or mental structure inferred f
 
 ### KC Relationships
 KCs vary in granularity and present a hierarchical structure (e.g., to master the broader skill of solving arithmetic equations, the learner needs to master the addition, subtraction, multiplication, and division KCs). Other relations among KCs exist, such as prerequisite relationships (Pelánek, 2021). Notably, the hierarchical relationship implies a prerequisite relationship - the top level KC can be mastered after its children have been mastered.
+
 The image below illustrates a few KCs from the domain of clean code analysis and refactoring, where the yellow lines denote a hierarchical relationship and the blue line denotes a prerequisite.
 [[/images/glossary/kc-example.png|"Example of refactoring KCs"]]
 The presented refactoring skills assume that each learner achieved sufficient mastery in many KCs not presented in the sample (i.e., to learn how to create clean code, learners must know how to code). Within a hierarchy of KC, a knowledge analysis for a particular course may focus only on a single level that lies just above the level at which novices have achieved mastery.
