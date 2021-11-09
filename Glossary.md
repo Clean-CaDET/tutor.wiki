@@ -9,6 +9,10 @@ An intelligent tutoring system (ITS) is an AI-based computer system that provide
 * Adaptive E-learning Environment (Shute and Towle, 2003).
 
 ## Content Model
+The content model represents our take on the [KLI framework](#knowledge-learning-instruction-framework). While we focus on the clean code analysis and refactoring subject area, the model is generic and can support many subject areas.
+
+A Course covers the knowledge of a particular subject area and consists a set of closely-related Units. Each Unit encapsulates a cohesive set of [Knowledge Components](#knowledge-components-kcs), where the Unit's learning objective is associated with the top-most KC in the hierarchy.
+
 TODO: Course, Unit, Learning Objective; KCs, IE, AE
 
 ## Learner Model
@@ -46,7 +50,8 @@ LEs are unobservable processes that create changes in cognitive and brain states
 KCs define an acquired unit of cognitive function or mental structure inferred from performance on a set of related assessment events. The KLI framework defines the KC as a broad term for describing pieces of cognition or knowledge, including production rules, schemas, misconceptions, concepts, principles, facts, or skills.
 
 ### KC Relationships
-KCs vary in granularity and present a hierarchical structure (e.g., to master the broader skill of solving arithmetic equations, the learner needs to master the addition, subtraction, multiplication, and division KCs). Other relations among KCs exist, such as prerequisite relationships (Pelánek, 2021). The image below illustrates a few KCs from the domain of clean code analysis and refactoring, where the yellow lines denote a hierarchical relationship and the blue line denotes a prerequisite.
+KCs vary in granularity and present a hierarchical structure (e.g., to master the broader skill of solving arithmetic equations, the learner needs to master the addition, subtraction, multiplication, and division KCs). Other relations among KCs exist, such as prerequisite relationships (Pelánek, 2021). Notably, the hierarchical relationship implies a prerequisite relationship - the top level KC can be mastered after its children have been mastered.
+The image below illustrates a few KCs from the domain of clean code analysis and refactoring, where the yellow lines denote a hierarchical relationship and the blue line denotes a prerequisite.
 [[/images/glossary/kc-example.png|"Example of refactoring KCs"]]
 The presented refactoring skills assume that each learner achieved sufficient mastery in many KCs not presented in the sample (i.e., to learn how to create clean code, learners must know how to code). Within a hierarchy of KC, a knowledge analysis for a particular course may focus only on a single level that lies just above the level at which novices have achieved mastery.
 
