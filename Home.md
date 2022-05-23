@@ -20,24 +20,24 @@ From left to right, the diagram showcases the primary actors interacting with th
 
 ## Domain Model
 The [Domain Model](#domain-model) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which couples educational materials to applicable skills that the learner should develop. The main building blocks of the domain model include:
-* The knowledge unit, which represents a cohesive set of knowledge components focused around a learning goal (e.g., as defined by Bloom's Taxonomy).
-* The knowledge component, which represents a skill that the learner should master. These skills can be composed into a hierarchy, where the learner should master the child skills before attempting to master the parent skill.
-* The instructional item, a learning object that presents information, explanations, examples, etc. with the goal of facilitating learning.
-* The assessment item, a learning object whose purpose is to verify that the learning occurred.
+* The knowledge unit (KU), which represents a cohesive set of knowledge components focused around a learning goal (e.g., as defined by Bloom's Taxonomy).
+* The knowledge component (KC), which represents a skill that the learner should master. These skills can be composed into a hierarchy, where the learner should master the child skills before attempting to master the parent skill.
+* The instructional item (II), a learning object that presents information, explanations, examples, etc. with the goal of facilitating learning.
+* The assessment item (AI), a learning object whose purpose is to verify that the learning occurred.
 
 The learner interacts with learning objects through **learning instruments** (TODO: Ref to Web UI). Each learning instrument defines the format of the learning object and the interaction pattern (i.e., UI component) expected of the learner. For example, instructional items can present content as *markdown text* or *video*, while assessment items include multiple-response questions and short answer question where each has a distinct interaction pattern. The following diagram showcases the main building blocks of the domain model.
 
 [[/images/architecture/domain-class-model.png|"Overview of the Domain Model"]]
 
-## Lectures
-The _Lecture_, _KnowledgeNode_ and _LearningObjectSummary_ classes model the outline of a lecture. As an example, a Lecture dedicated to "Good Naming" might have the following three knowledge nodes (KNs):
-1. A KN that presents the motivation and basic factual knowledge and heuristics regarding assigning good names to code identifiers (factual knowledge).
-2. A KN that offers exercises and challenges where the learner performs refactoring and applies the heuristics (procedural knowledge).
-3. A KN that explores the broader processes and implications of assigning meaningful names and how it relates to other clean code concepts (conceptual knowledge).
+## Knowledge Units and Components
+A KU is defined as a set of closely-related skills (i.e., KCs). As an example, a KU for the code quality topic of "Meaningful Names" might consists of multiple KCs that examine the different aspects of meaningful names, including KCs dedicated to:
+1. Respecting team conventions when naming code identifiers.
+2. Removing noise words that are generic or introduce cognitive load without enhancing meaning.
+3. Using terminology from the problem domain in the part of the codebase that models the domain.
 
-Each KN defines a learning objective and is composed of _LearningObjectSummaries_ - brief descriptions of what knowledge should be presented in this point in the lecture. Each _LearningObjectSummary_ can then be resolved by one or more _LearningObjects_, selected based on the learner's preferences.
+For more examples, we provide a set of KCs for two units on a [dedicated page](https://github.com/Clean-CaDET/tutor/wiki/Sample-Knowledge-Components). KCs are defined through the learning engineering practice of knowledge modeling. For more details on KCs and knowledge modeling review the [related section on the KLI page](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-components-kcs).
 
-## Learning Objects
+## Instructional and Assessment Items
 Each _LearningObject_ presents a snippet of educational content such as a textual paragraph, a video, or a question that the learner answers.
 
 Our learning objects (LOs) can roughly be divided into two categories, based on the learner's interaction method - passive (i.e., _Text_, _Image_, _Video_) and interactive (i.e., _Question_, _ArrangeTask_, _Challenge_). The passive LOs are data structures, while the interactive LOs contain logic for evaluating the correctness and providing feedback for any submissions the learner makes.
