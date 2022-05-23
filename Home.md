@@ -18,9 +18,6 @@ From left to right, the diagram showcases the primary actors interacting with th
 
 # Core Models
 
-
-The [Learner Model](#learner-model) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model.
-
 ## Domain Model
 The [Domain Model](#domain-model) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which couples educational materials to applicable skills that the learner should develop. The main building blocks of the domain model include:
 * The knowledge unit, which represents a cohesive set of knowledge components focused around a learning goal (e.g., as defined by Bloom's Taxonomy).
@@ -28,7 +25,7 @@ The [Domain Model](#domain-model) provides a structure for knowledge and educati
 * The instructional item, a learning object that presents information, explanations, examples, etc. with the goal of facilitating learning.
 * The assessment item, a learning object whose purpose is to verify that the learning occurred.
 
-The learner interacts with learning objects through **learning instruments**. Each learning instrument defines the format of the learning object and the interaction pattern (i.e., UI component) expected of the learner. For example, instructional items can present content as *markdown text* or *video*, while assessment items include multiple-response questions and short answer question where each has a distinct interaction pattern. The following diagram showcases the main building blocks of the domain model.
+The learner interacts with learning objects through **learning instruments** (TODO: Ref to Web UI). Each learning instrument defines the format of the learning object and the interaction pattern (i.e., UI component) expected of the learner. For example, instructional items can present content as *markdown text* or *video*, while assessment items include multiple-response questions and short answer question where each has a distinct interaction pattern. The following diagram showcases the main building blocks of the domain model.
 
 [[/images/architecture/domain-class-model.png|"Overview of the Domain Model"]]
 
@@ -64,6 +61,10 @@ By following the structure of the SQL script, educators can define their lecture
 
 
 TODO: Rework below
+
+
+The [Learner Model](#learner-model) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model.
+
 - The [Analytics Services](#analytics-services) provide several features for instructors to examine their 
 The [Instructor Model](#instructor-model) aggregates effective learning strategies and effectively delivers knowledge to its learner. It accomplishes this by examining who the learner is and determining the most suitable content it can offer. Finally, the [Progress Model](#progress-model) watches the leaner as they interact with the content and gathers data to update the learner model as it learns more about them.
 
