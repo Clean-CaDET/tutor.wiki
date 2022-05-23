@@ -17,12 +17,18 @@ The following diagram illustrates the main building blocks of the Clean CaDET Tu
 From left to right, the diagram showcases the primary actors interacting with the Tutor, the user interfaces, the application services, the core models, and the notable data stores. We first describe the core models of the Tutor as the other layers are built around this core.
 
 # Core Models
-The [Domain Model](#domain-model) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which aligns with applicable skills and learning goals.
 
-The [Learner Model](#learner-model) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. The learner's activities include answers to questions, notes taken, feedback given, and various other events.
+
+The [Learner Model](#learner-model) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model.
 
 ## Domain Model
-The [domain model](https://github.com/Clean-CaDET/tutor/tree/master/src/Tutor.Core/ContentModel) is charged with structuring and storing the knowledge, skills, and related learning objects (i.e., instructional and assessment items). The learner interacts with learning objects through **learning instruments**. Each learning instrument defines the format of the learning object and the interaction pattern expected of the learner. For example, instructional items can present content as *markdown text* or *video*, while assessment items include multiple-response questions and short answer question where each has a distinct interaction pattern. The following diagram showcases the main building blocks of the domain model.
+The [Domain Model](#domain-model) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which couples educational materials to applicable skills that the learner should develop. The main building blocks of the domain model include:
+* The knowledge unit, which represents a cohesive set of knowledge components focused around a learning goal (e.g., as defined by Bloom's Taxonomy).
+* The knowledge component, which represents a skill that the learner should master. These skills can be composed into a hierarchy, where the learner should master the child skills before attempting to master the parent skill.
+* The instructional item, a learning object that presents information, explanations, examples, etc. with the goal of facilitating learning.
+* The assessment item, a learning object whose purpose is to verify that the learning occurred.
+
+The learner interacts with learning objects through **learning instruments**. Each learning instrument defines the format of the learning object and the interaction pattern (i.e., UI component) expected of the learner. For example, instructional items can present content as *markdown text* or *video*, while assessment items include multiple-response questions and short answer question where each has a distinct interaction pattern. The following diagram showcases the main building blocks of the domain model.
 
 [[/images/architecture/domain-class-model.png|"Overview of the Domain Model"]]
 
