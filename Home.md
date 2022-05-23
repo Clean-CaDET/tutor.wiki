@@ -1,21 +1,36 @@
-The Clean CaDET Tutor hosts the educational aspect of the [Clean CaDET project](https://clean-cadet.github.io/). It consists of several modules that collaborate to support a series of intelligent tutoring use cases:
+The Clean CaDET Tutor hosts the educational aspect of the [Clean CaDET project](https://clean-cadet.github.io/). It consists of several modules, collaborating to support instructors and learners in a series of intelligent tutoring use cases.
 
-- The [Domain Model](#domain-model) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which aligns with applicable skills and learning goals.
-- The [Learner Model](#learner-model) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. The learner's activities include answers to questions, notes taken, feedback given, and various other events.
-- The [Analytics Services](#analytics-services) provide several features for instructors to examine their 
-The [Instructor Model](#instructor-model) aggregates effective learning strategies and effectively delivers knowledge to its learner. It accomplishes this by examining who the learner is and determining the most suitable content it can offer. Finally, the [Progress Model](#progress-model) watches the leaner as they interact with the content and gathers data to update the learner model as it learns more about them.
+The Tutor supports instructors in:
+
+1. Knowledge and skill modeling and digital educational content creation.
+2. Registering, grouping, and enrolling learners to access educational content.
+3. Analyzing the progress of a learner group.
+4. Analyzing the statistics related to a skill or piece of educational content.
+
+The Tutor supports learners in:
+
+1. Optimizing the time spent developing a skill and interacting with a piece of educational content to avoid over-practice and under-practice.
 
 The following diagram illustrates the main building blocks of the Clean CaDET Tutor.
-[[/images/architecture/tutor-architecture.png|"Overview of the Smart Tutor conceptual architecture"]]
+[[/images/architecture/tutor-architecture.png|"Overview of the Clean CaDET Tutor conceptual architecture"]]
 
-1. The first communication flow supports the interactive learning use case, where a learner explores the educational content offered by the platform. Once the learner requests educational content, the progress model check if the learner already explored the requested content and if so, retrieves the content from the [Content Model](#content-model). Otherwise, it asks the instructor to create a suitable set of learning objects (1.1). The instructor examines the learner's profile (1.2) and finds the most suitable content from the available data (1.3).
-2. By monitoring the learners' progress through the educational content, educators can better understand which lectures or learning objects need to be enhanced or reworked. Furthermore, by consulting with the Instructor Model, educators can identify which learner profiles are less supported, helping them prioritize new educational content development.
-3. Finally, by monitoring an individual's progress, the Tutor learns more about the learner and can over time offer a better educational experience.
+From left to right, the diagram showcases the primary actors interacting with the Tutor, the user interfaces, the application services, the core models, and the notable data stores. We first describe the core models of the Tutor as the other layers are built around this core.
 
-# Content Model
-The [content model](https://github.com/Clean-CaDET/tutor/tree/master/src/Tutor.Core/ContentModel) is charged with structuring and storing the learning objects that describe concepts from the quality code engineering domain. These include textual descriptions, images, videos, coding exercises, etc. related to concepts such as cohesion, coupling, good naming, etc. The diagram below models a subset of our content model.
+# Core Models
 
-[[/images/architecture/tutor-content-model.png|"Overview of the Content Model"]]
+
+The [Learner Model](#learner-model) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model.
+
+## Domain Model
+The [Domain Model](#domain-model) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which couples educational materials to applicable skills that the learner should develop. The main building blocks of the domain model include:
+* The knowledge unit, which represents a cohesive set of knowledge components focused around a learning goal (e.g., as defined by Bloom's Taxonomy).
+* The knowledge component, which represents a skill that the learner should master. These skills can be composed into a hierarchy, where the learner should master the child skills before attempting to master the parent skill.
+* The instructional item, a learning object that presents information, explanations, examples, etc. with the goal of facilitating learning.
+* The assessment item, a learning object whose purpose is to verify that the learning occurred.
+
+The learner interacts with learning objects through **learning instruments**. Each learning instrument defines the format of the learning object and the interaction pattern (i.e., UI component) expected of the learner. For example, instructional items can present content as *markdown text* or *video*, while assessment items include multiple-response questions and short answer question where each has a distinct interaction pattern. The following diagram showcases the main building blocks of the domain model.
+
+[[/images/architecture/domain-class-model.png|"Overview of the Domain Model"]]
 
 ## Lectures
 The _Lecture_, _KnowledgeNode_ and _LearningObjectSummary_ classes model the outline of a lecture. As an example, a Lecture dedicated to "Good Naming" might have the following three knowledge nodes (KNs):
@@ -45,6 +60,19 @@ Our learning objects (LOs) can roughly be divided into two categories, based on 
 Currently, the platform offers [three clean code lectures in Serbian](https://github.com/Clean-CaDET/tutor/blob/master/src/Tutor.Infrastructure/Database/Scripts/all.sql), and a [a single lecture in English](https://github.com/Clean-CaDET/tutor/blob/master/src/Tutor.Infrastructure/Database/Scripts/all%20-%20ENG.sql).
 
 By following the structure of the SQL script, educators can define their lectures and learning objects.
+
+
+
+TODO: Rework below
+- The [Analytics Services](#analytics-services) provide several features for instructors to examine their 
+The [Instructor Model](#instructor-model) aggregates effective learning strategies and effectively delivers knowledge to its learner. It accomplishes this by examining who the learner is and determining the most suitable content it can offer. Finally, the [Progress Model](#progress-model) watches the leaner as they interact with the content and gathers data to update the learner model as it learns more about them.
+
+
+1. The first communication flow supports the interactive learning use case, where a learner explores the educational content offered by the platform. Once the learner requests educational content, the progress model check if the learner already explored the requested content and if so, retrieves the content from the [Content Model](#content-model). Otherwise, it asks the instructor to create a suitable set of learning objects (1.1). The instructor examines the learner's profile (1.2) and finds the most suitable content from the available data (1.3).
+2. By monitoring the learners' progress through the educational content, educators can better understand which lectures or learning objects need to be enhanced or reworked. Furthermore, by consulting with the Instructor Model, educators can identify which learner profiles are less supported, helping them prioritize new educational content development.
+3. Finally, by monitoring an individual's progress, the Tutor learns more about the learner and can over time offer a better educational experience.
+
+
 
 # Learner Model
 The [learner model](https://github.com/Clean-CaDET/tutor/tree/master/src/Tutor.Core/LearnerModel) hosts information related to the user. This includes an estimate of the user's current knowledge (discovered through progress tracking, testing, and event sourcing) and their personality traits (discovered through behavior patterns and grading of learning objects).
