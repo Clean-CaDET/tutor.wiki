@@ -47,21 +47,20 @@ Challenges(TODO: Link) are assessment item types for developing procedural knowl
 
 [[/images/architecture/challenge-communication-model.png|"Challenge Flow"]]
 
-1. Using the supported plugins, the learner selects and submits their challenge solution in the form of source code.
-2. The service sends the code to the [Code Model](https://github.com/Clean-CaDET/platform/wiki/Module-Code-Model) to build our CaDETModel and identify any syntax errors.
-3. Provided there are no syntax errors, the Challenge evaluates the correctness of the submission by applying a series of fulfillment strategies. Each strategy applies a series of rules (e.g., determining the range of a particular code metric or the properties of some code snippet) and returns hints for each rule that is not fulfilled. The hints can reference learning object summaries.
-4. The service maps all learning object summaries (related to applicable hints and the solution) are sent to the Instructor to gather learning objects that are most suitable for the learner that made the submission.
-5. The evaluation outcome is returned to the plugin and displayed there.
+0. The very beginning entails loading the challenge code and refactoring it according to the assessment's instructions.
+1. Once the Tutor receives a submission, it delegates it to the Knowledge Component mastery object. This object tracks all actions the learner makes while interacting with a knowledge component, such as viewing instructional items or answering an assessment item.
+2. From here the submission is passed to the related challenge object, which encapsulates the logic for evaluating a submission.
+    1. It does this by first processing the submitted source code into our [Code Model](https://github.com/Clean-CaDET/platform/wiki/Module-Code-Model) with the aid of the Roslyn API. Our code model contains information useful for quality analysis, such as identifier names, the connections between code elements, and values for various metrics.
+    2. Next, it applies a set of fulfillment strategies that analyze the code’s cleanliness, like rules that check metric thresholds.
+    3. Each violated rule introduces a hint to the hint directory, which is sent back learner to assist them in improving the submission.
+3. The system updates the mastery and the submission along with the evaluation is saved to an event store.
+4. The system delivers the evaluation, which is displayed in the IDE Plugin.
 
+TODO: Rework below
 ## Populating Your Own Content Model
 Currently, the platform offers [three clean code lectures in Serbian](https://github.com/Clean-CaDET/tutor/blob/master/src/Tutor.Infrastructure/Database/Scripts/all.sql), and a [a single lecture in English](https://github.com/Clean-CaDET/tutor/blob/master/src/Tutor.Infrastructure/Database/Scripts/all%20-%20ENG.sql).
 
 By following the structure of the SQL script, educators can define their lectures and learning objects.
-
-
-
-TODO: Rework below
-
 
 The [Learner Model](#learner-model) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model.
 
