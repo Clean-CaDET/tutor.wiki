@@ -42,19 +42,26 @@ The learner interacts with learning objects (i.e., instructional and assessment 
 
 Each assessment item type defines a related *submission* and *evaluation* type. The submission type defines the structure of the learner's answer to the assessment, while the evaluation defines the structure of the response made by the system, including the correctness level, hints, and feedback. For a more detailed analysis of assessment items review the [related KLI section](https://github.com/Clean-CaDET/tutor/wiki/Glossary#assessment-events-aes).
 
-### Challenges
-Challenges(TODO: Link) are assessment item types for developing procedural knowledge for code refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository). The following communication diagram illustrates the basic flow.
+### Challenges and Custom AI Types
+Challenges(TODO: Link) are assessment item types for developing procedural knowledge for code refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository).
+
+The following communication diagram illustrates the basic flow. Notably the major steps are the same for all the AI types, where the difference is in the details of the 2nd step.
 
 [[/images/architecture/challenge-communication-model.png|"Challenge Flow"]]
 
-0. The very beginning entails loading the challenge code and refactoring it according to the assessment's instructions.
-1. Once the Tutor receives a submission, it delegates it to the Knowledge Component mastery object. This object tracks all actions the learner makes while interacting with a knowledge component, such as viewing instructional items or answering an assessment item.
+The very beginning entails loading the challenge code and refactoring it according to the assessment's instructions.
+1. Once the Tutor receives a submission, it delegates it to the Knowledge Component Mastery object in the Learner Model. This object tracks all actions the learner makes while interacting with a KC, such as viewing IIs or answering an AI.
 2. From here the submission is passed to the related challenge object, which encapsulates the logic for evaluating a submission.
     1. It does this by first processing the submitted source code into our [Code Model](https://github.com/Clean-CaDET/platform/wiki/Module-Code-Model) with the aid of the Roslyn API. Our code model contains information useful for quality analysis, such as identifier names, the connections between code elements, and values for various metrics.
     2. Next, it applies a set of fulfillment strategies that analyze the code’s cleanliness, like rules that check metric thresholds.
     3. Each violated rule introduces a hint to the hint directory, which is sent back learner to assist them in improving the submission.
 3. The system updates the mastery and the submission along with the evaluation is saved to an event store.
 4. The system delivers the evaluation, which is displayed in the IDE Plugin.
+
+Understanding the challenge subsystem's design is useful for designing refactoring challenges. Furthermore, it is an example of how AIs can be extended to support arbitrary AI types. Essentially, expanding the Tutor with new AI types requires:
+* Creating three classes, where one inherits the AI, one the Submission, and one the Evaluation base class.
+* Creating an endpoint (Controller) which accepts submissions from a client-facing learning instrument (e.g., web component, tool plugin) and responds with an evaluation.
+* Defining the client-facing learning instrument.
 
 TODO: Rework below
 ## Populating Your Own Content Model
