@@ -22,10 +22,10 @@ From left to right, the diagram showcases the primary actors interacting with th
 The [Domain Model](#domain-model) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which couples educational materials to applicable skills that the learner should develop. The main building blocks of the domain model include:
 * The knowledge unit (KU), which represents a cohesive set of knowledge components focused around a learning goal (e.g., as defined by Bloom's Taxonomy).
 * The knowledge component (KC), which represents a skill that the learner should master. These skills can be composed into a hierarchy, where the learner should master the child skills before attempting to master the parent skill.
-* The instructional item (II), a learning object that presents information, explanations, examples, etc. with the goal of facilitating learning.
-* The assessment item (AI), a learning object whose purpose is to verify that the learning occurred.
+* The instructional item (II), a learning object that presents information, explanations, examples, etc. with the goal of facilitating skill development.
+* The assessment item (AI), a learning object whose purpose is to verify that the learning occurred and a skill is mastered.
 
-The learner interacts with learning objects through **learning instruments** (TODO: Ref to Web UI). Each learning instrument defines the format of the learning object and the interaction pattern (i.e., UI component) expected of the learner. For example, instructional items can present content as *markdown text* or *video*, while assessment items include multiple-response questions and short answer question where each has a distinct interaction pattern. The following diagram showcases the main building blocks of the domain model.
+The following diagram showcases the main building blocks of the domain model and their relationship.
 
 [[/images/architecture/domain-class-model.png|"Overview of the Domain Model"]]
 
@@ -35,17 +35,17 @@ A KU is defined as a set of closely-related skills (i.e., KCs). As an example, a
 2. Removing noise words that are generic or introduce cognitive load without enhancing meaning.
 3. Using terminology from the problem domain in the part of the codebase that models the domain.
 
-For more examples, we provide a set of KCs for two units on a [dedicated page](https://github.com/Clean-CaDET/tutor/wiki/Sample-Knowledge-Components). KCs are defined through the learning engineering practice of knowledge modeling. For more details on KCs and knowledge modeling review the [related section on the KLI page](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-components-kcs).
+For more examples, we provide a set of KCs for two units on a [dedicated page](https://github.com/Clean-CaDET/tutor/wiki/Sample-Knowledge-Components). KCs are defined through the learning engineering practice of knowledge modeling. For more details on KCs and knowledge modeling review the [related section on the KLI page](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-components-kcs). Notably, our domain model includes the hierarchy relationship between KCs, but does not explicitly model the prerequisite relationship.
 
 ## Instructional and Assessment Items
-Each _LearningObject_ presents a snippet of educational content such as a textual paragraph, a video, or a question that the learner answers.
+The learner interacts with learning objects (i.e., instructional and assessment items) through **learning instruments** (TODO: Ref to Web UI). Each learning instrument defines the format of the learning object and the interaction pattern (i.e., UI component) expected of the learner. For example, instructional items present content in some format (e.g., *markdown text* or *video*), while assessment items estimate skill development by presenting a problem and evaluating the learner's submission (e.g., *multiple-response questions* or *short answer question*).
 
-Our learning objects (LOs) can roughly be divided into two categories, based on the learner's interaction method - passive (i.e., _Text_, _Image_, _Video_) and interactive (i.e., _Question_, _ArrangeTask_, _Challenge_). The passive LOs are data structures, while the interactive LOs contain logic for evaluating the correctness and providing feedback for any submissions the learner makes.
+Each assessment item type defines a related *submission* and *evaluation* type. The submission type defines the structure of the learner's answer to the assessment, while the evaluation defines the structure of the response made by the system, including the correctness level, hints, and feedback. For a more detailed analysis of assessment items review the [related KLI section](https://github.com/Clean-CaDET/tutor/wiki/Glossary#assessment-events-aes).
 
 ### Challenges
-[Challenges](https://github.com/Clean-CaDET/tutor/tree/master/src/Tutor.Core/ContentModel/LearningObjects/Challenges) are interactive exercises that provide a training ground for real-world refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository). The following communication diagram illustrates the basic flow.
+Challenges(TODO: Link) are assessment item types for developing procedural knowledge for code refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository). The following communication diagram illustrates the basic flow.
 
-[[/images/architecture/tutor-challenge-flow.png|"Challenge Flow"]]
+[[/images/architecture/challenge-communication-model.png|"Challenge Flow"]]
 
 1. Using the supported plugins, the learner selects and submits their challenge solution in the form of source code.
 2. The service sends the code to the [Code Model](https://github.com/Clean-CaDET/platform/wiki/Module-Code-Model) to build our CaDETModel and identify any syntax errors.
