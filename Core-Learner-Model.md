@@ -14,3 +14,5 @@ The KCM aggregates all the learner's interactions with the related KC and its II
 The full list of events is displayed in the diagram below.
 
 [[/images/architecture/learner-kcm-events.png|"Overview of the KCM events"]]
+
+Using the information generated through these events, the KCM aggregates the state of the learner's progress and mastery of the knowledge component.
