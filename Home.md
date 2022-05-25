@@ -40,9 +40,17 @@ For more examples, we provide a set of KCs for two units on a [dedicated page](h
 ## Instructional and Assessment Items
 The learner interacts with learning objects (i.e., instructional and assessment items) through **learning instruments** (TODO: Ref to Web UI). Each learning instrument defines the format of the learning object and the interaction pattern (i.e., UI component) expected of the learner. For example, instructional items present content in some format (e.g., *markdown text* or *video*), while assessment items estimate skill development by presenting a problem and evaluating the learner's submission (e.g., *multiple-response questions* or *short answer question*).
 
+Currently supported instructional item types include: Markdown snippet, Image, and Video. The Markdown is the most flexible as it provides a way to present text, code, and inlined images and videos. The separate Image and Video types enable more fine-grained features (e.g., zooming in) than their markdown equivalents.
+
+Currently supported assessment item types include:
+* Multiple-response questions, where a learner selects zero, one or more correct statements and receives feedback for each statement.
+* Short-answer questions, where a learner writes zero, one or more comma-separated words.
+* Arrange tasks, where a learner distributes elements into different categories and receives feedback for each element on why it belongs to a specific category.
+* Refactoring challenges, where a learner augments starting code to enhance its quality and receives hints for further improvement.
+
 Each assessment item type defines a related *submission* and *evaluation* type. The submission type defines the structure of the learner's answer to the assessment, while the evaluation defines the structure of the response made by the system, including the correctness level, hints, and feedback. For a more detailed analysis of assessment items review the [related KLI section](https://github.com/Clean-CaDET/tutor/wiki/Glossary#assessment-events-aes).
 
-### Challenges and Custom AI Types
+### Refactoring Challenges
 Challenges(TODO: Link) are assessment item types for developing procedural knowledge for code refactoring. We currently support a plugin for Visual Studio and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=CleanCaDET.clean-cadet) through which the learner can solve challenges hosted [here](https://github.com/Clean-CaDET/challenge-repository).
 
 The following communication diagram illustrates the basic flow. Notably the major steps are the same for all the AI types, where the difference is in the details of the 2nd step.
@@ -58,31 +66,28 @@ The very beginning entails loading the challenge code and refactoring it accordi
 3. The system updates the mastery and the submission along with the evaluation is saved to an event store.
 4. The system delivers the evaluation, which is displayed in the IDE Plugin.
 
-Understanding the challenge subsystem's design is useful for designing refactoring challenges. Furthermore, it is an example of how AIs can be extended to support arbitrary AI types. Essentially, expanding the Tutor with new AI types requires:
-* Creating three classes, where one inherits the AI, one the Submission, and one the Evaluation base class.
-* Creating an endpoint (Controller) which accepts the newly-defined submission from a client-facing learning instrument (e.g., web component, tool plugin) and responds with the newly-defined evaluation.
-* Defining the client-facing learning instrument that targets the newly-defined endpoint.
+### Defining Custom AI Types
+The refactoring challenge subsystem is a useful example of how AIs can be extended to support arbitrary AI types. Essentially, expanding the Tutor with new AI types requires:
+1. Creating three classes, where one inherits the AI, one the Submission, and one the Evaluation base class.
+2. Creating an endpoint (Controller) which accepts the newly-defined submission from a client-facing learning instrument (e.g., web component, tool plugin) and responds with the newly-defined evaluation.
+3. Defining the client-facing learning instrument that targets the newly-defined endpoint.
 
 ## Learner Model
-The Learner Model(TODO: Link) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model.
+The Learner Model(TODO: Link) gathers everything we know about the learner. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model, including interactions with the educational content (e.g., viewing instructional items, answering assessment items) and an estimate of their skill mastery.
 
-- The [Analytics Services](#analytics-services) provide several features for instructors to examine their 
+### Knowledge Component and Assessment Item Masteries
+When a learner is enrolled into a unit, the system builds a set of empty knowledge component (KCM) and assessment item masteries (AIM) for each KC and AI related to the unit.
+
+The AIM tracks the maximum correctness of the learner's submissions, the last submission time, and number of attempts.
+
+The KCM aggregates all the learner's interactions with the related KC and its IIs and AIs. It collects various lifecycle events, including:
+* When a learner initiates or abandons a learning session.
+* Access to IIs and AIs.
+* Submissions and evaluations for a particular AI.
+* Help seeking actions, like asking for hints or a solution to a refactoring challenge.
+
+The full list of events is displayed in the diagram below.
+
+
+* The [Analytics Services](#analytics-services) provide several features for instructors to examine their 
 The [Instructor Model](#instructor-model) aggregates effective learning strategies and effectively delivers knowledge to its learner. It accomplishes this by examining who the learner is and determining the most suitable content it can offer. Finally, the [Progress Model](#progress-model) watches the leaner as they interact with the content and gathers data to update the learner model as it learns more about them.
-
-
-# Learner Model
-The [learner model](https://github.com/Clean-CaDET/tutor/tree/master/src/Tutor.Core/LearnerModel) hosts information related to the user. This includes an estimate of the user's current knowledge (discovered through progress tracking, testing, and event sourcing) and their personality traits (discovered through behavior patterns and grading of learning objects).
-
-### VARK
-Currently, the platform supports the [VARK](https://vark-learn.com/) learning preferences, modeling the visual, aural, read/write, and kinesthetic scores of the learner. Upon registration, the learner submits their VARK score, which enables the Instructor model to offer the most suitable objects based on these preferences.
-
-# Instructor Model
-The glue that defines the Tutor's output is the [instructor model](https://github.com/Clean-CaDET/platform/tree/master/src/Tutor.Core/InstructorModel/Instructors), where we use recommender systems to build knowledge nodes of learning objects that best suit the user. The knowledge-based RS contains rules for constructing knowledge nodes following effective learning strategies (i.e., _[Make it Stick](https://www.amazon.com/Make-Stick-Science-Successful-Learning/dp/0674729013)_) and adhering to learning preferences (i.e., the VARK model).
-
-To support a flexible design that can be easily expanded, the recommenders are defined behind the IInstructor interface. Multiple instructors are coordinated by the HybridInstructor class that also implements this interface.
-
-# Progress Model
-The [progress model](https://github.com/Clean-CaDET/platform/tree/master/src/Tutor.Core/ProgressModel) tracks the learner's progress while interacting with the Smart Tutor. It collects data that helps educators better define the learner's preferences and assess the overall quality of their learning objects. This includes:
-* The learner's feedback on particular learning objects. For example, when one student always downgrades images, they probably dislike this medium for delivering knowledge. On the other hand, when a particular image is downgraded by most students, it is probably of low quality and should be reworked.
-* The learner's submissions to interactive learning objects (i.e., questions, arrange tasks, challenges). Such data helps educators identify challenging and trivial questions based on the success rate, as well as the particular learner's perseverance (e.g., a learner that tries a challenge many time before viewing a solution).
-* The learner's progress through the knowledge nodes, identifying what the learner completed and what they have yet to access.
