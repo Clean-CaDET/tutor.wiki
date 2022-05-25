@@ -19,7 +19,7 @@ From left to right, the diagram showcases the primary actors interacting with th
 # Core Models
 
 ## Domain Model
-The [Domain Model](#domain-model) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which couples educational materials to applicable skills that the learner should develop. The main building blocks of the domain model include:
+The Domain Model(TODO: Link) provides a structure for knowledge and educational content based on the [KLI framework](https://github.com/Clean-CaDET/tutor/wiki/Glossary#knowledge-learning-instruction-framework), which couples educational materials to applicable skills that the learner should develop. The main building blocks of the domain model include:
 * The knowledge unit (KU), which represents a cohesive set of knowledge components focused around a learning goal (e.g., as defined by Bloom's Taxonomy).
 * The knowledge component (KC), which represents a skill that the learner should master. These skills can be composed into a hierarchy, where the learner should master the child skills before attempting to master the parent skill.
 * The instructional item (II), a learning object that presents information, explanations, examples, etc. with the goal of facilitating skill development.
@@ -60,25 +60,14 @@ The very beginning entails loading the challenge code and refactoring it accordi
 
 Understanding the challenge subsystem's design is useful for designing refactoring challenges. Furthermore, it is an example of how AIs can be extended to support arbitrary AI types. Essentially, expanding the Tutor with new AI types requires:
 * Creating three classes, where one inherits the AI, one the Submission, and one the Evaluation base class.
-* Creating an endpoint (Controller) which accepts submissions from a client-facing learning instrument (e.g., web component, tool plugin) and responds with an evaluation.
-* Defining the client-facing learning instrument.
+* Creating an endpoint (Controller) which accepts the newly-defined submission from a client-facing learning instrument (e.g., web component, tool plugin) and responds with the newly-defined evaluation.
+* Defining the client-facing learning instrument that targets the newly-defined endpoint.
 
-TODO: Rework below
-## Populating Your Own Content Model
-Currently, the platform offers [three clean code lectures in Serbian](https://github.com/Clean-CaDET/tutor/blob/master/src/Tutor.Infrastructure/Database/Scripts/all.sql), and a [a single lecture in English](https://github.com/Clean-CaDET/tutor/blob/master/src/Tutor.Infrastructure/Database/Scripts/all%20-%20ENG.sql).
-
-By following the structure of the SQL script, educators can define their lectures and learning objects.
-
-The [Learner Model](#learner-model) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model.
+## Learner Model
+The Learner Model(TODO: Link) gathers everything we know about the learner – their activity, estimated skill proficiencies, cognitive characteristics, and personality traits. A significant part of the learner model is the *domain overlay* model that describes the interaction the learner has with the domain model.
 
 - The [Analytics Services](#analytics-services) provide several features for instructors to examine their 
 The [Instructor Model](#instructor-model) aggregates effective learning strategies and effectively delivers knowledge to its learner. It accomplishes this by examining who the learner is and determining the most suitable content it can offer. Finally, the [Progress Model](#progress-model) watches the leaner as they interact with the content and gathers data to update the learner model as it learns more about them.
-
-
-1. The first communication flow supports the interactive learning use case, where a learner explores the educational content offered by the platform. Once the learner requests educational content, the progress model check if the learner already explored the requested content and if so, retrieves the content from the [Content Model](#content-model). Otherwise, it asks the instructor to create a suitable set of learning objects (1.1). The instructor examines the learner's profile (1.2) and finds the most suitable content from the available data (1.3).
-2. By monitoring the learners' progress through the educational content, educators can better understand which lectures or learning objects need to be enhanced or reworked. Furthermore, by consulting with the Instructor Model, educators can identify which learner profiles are less supported, helping them prioritize new educational content development.
-3. Finally, by monitoring an individual's progress, the Tutor learns more about the learner and can over time offer a better educational experience.
-
 
 
 # Learner Model
