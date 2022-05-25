@@ -41,5 +41,15 @@ The Tutor's application services coordinate the core and supporting models and t
 Most of the complexity related to the learner's interaction with the Tutor is stored in the Learner Model. The Learning Services present a thin layer between the user interface and the core models and are of little interest.
 
 ## Analytics Services 
-* The [Analytics Services](#analytics-services) provide several features for instructors to examine their 
-The [Instructor Model](#instructor-model) aggregates effective learning strategies and effectively delivers knowledge to its learner. It accomplishes this by examining who the learner is and determining the most suitable content it can offer. Finally, the [Progress Model](#progress-model) watches the leaner as they interact with the content and gathers data to update the learner model as it learns more about them.
+The Analytics Services provide several visualizations for instructors to analyze the interaction between the learners and the educational content. These analytics include:
+* Viewing the KCM events across all KCs and learners.
+* Viewing statistical information derived from events tied to specific KCs. This includes answering questions like:
+  - How many learners started interacting with a KC?
+  - How many learners went through (completed) all the educational content tied to a KC?
+  - How many learners mastered (passed) a KC?
+  - What is the learners' time to completion, visualized through a box plot?
+  - What is the learners' time to mastery, visualized through a box plot?
+* Viewing the progress of a group of learners for a specific unit, where the questions from the previous (KC-related) bullet are now asked from the individual learner's perspective.
+
+## Authoring Services
+TODO: Explain excel parsers.
