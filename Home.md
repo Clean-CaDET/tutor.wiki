@@ -35,6 +35,11 @@ The models listed here represent parts of the problem domain that support our co
 The Enrollment Model (TODO: Link) is a simple, supporting structure tasked with gathering learners into groups. The groups provide a useful mechanisms for instructors to view the learners progress against their peers and to understand which skills the groups has trouble with.
 
 # Application Services
+The Tutor's application services coordinate the core and supporting models and technological features (e.g., repositories) to provide complete use cases to the users.
 
+## Learning Services
+Most of the complexity related to the learner's interaction with the Tutor is stored in the Learner Model. The Learning Services present a thin layer between the user interface and the core models and are of little interest.
+
+## Analytics Services 
 * The [Analytics Services](#analytics-services) provide several features for instructors to examine their 
 The [Instructor Model](#instructor-model) aggregates effective learning strategies and effectively delivers knowledge to its learner. It accomplishes this by examining who the learner is and determining the most suitable content it can offer. Finally, the [Progress Model](#progress-model) watches the leaner as they interact with the content and gathers data to update the learner model as it learns more about them.
