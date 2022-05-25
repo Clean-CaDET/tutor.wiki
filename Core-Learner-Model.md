@@ -12,3 +12,5 @@ The KCM aggregates all the learner's interactions with the related KC and its II
 * Help seeking actions, like asking for hints or a solution to a refactoring challenge.
 
 The full list of events is displayed in the diagram below.
+
+[[/images/architecture/learner-kcm-events.png|"Overview of the KCM events"]]
