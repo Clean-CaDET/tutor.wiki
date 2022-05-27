@@ -11,7 +11,7 @@ The KCM aggregates all the learner's interactions with the related KC and its II
 * Submissions and evaluations for a particular AI.
 * Help seeking actions, like asking for hints or a solution to a refactoring challenge.
 
-The full list of events is displayed in the diagram below.
+The full list of events is displayed in the diagram below. It is aligned with the [CMI-5](https://github.com/AICC/CMI-5_Spec_Current) profile of the xAPI specification.
 
 [[/images/architecture/learner-kcm-events.png|"Overview of the KCM events"]]
 
