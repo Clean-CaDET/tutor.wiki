@@ -63,4 +63,4 @@ The repository that hosts these wiki pages contains code for the application ser
 Learners access most of the educational content through a browser front-end application, hosted in [a dedicated code repository](https://github.com/Clean-CaDET/platform-tutor-ui-web). This application also offers analytics tools for instructors.
 
 ## Visual Studio Code Plugin
-Learners complete refactoring challenges by using their IDE (specifically Visual Studio Code) and our plugin for this environment. The plugin's code can be found [https://github.com/Clean-CaDET/platform-plugin-vscode](here).
+Learners complete refactoring challenges by using their IDE (specifically Visual Studio Code) and our plugin for this environment. The plugin's code can be found [here](https://github.com/Clean-CaDET/platform-plugin-vscode).
