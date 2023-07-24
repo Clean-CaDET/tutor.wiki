@@ -3,7 +3,7 @@ This page presents a list of steps for creating a new component module and intro
 Starting from the `src` folder, we observe:
 - The `BuildingBlocks` directory, which contains the common classes used by most modules. When introducing a new module, we do not modify this directory.
 - The `Modules` directory, which contains one subdirectory for each module. When introducing a new module, we create a new subdirectory here (described in section 1).
-- The `Tutor.API` project, which contains Controller classes that invoke module services. When introducing a new module, we create new controllers in this project (described in section 6).
+- The `Tutor.API` project, which contains Controller classes that invoke module services. When introducing a new module, we do not modify this directory.
 
 ## 1. Creating the module subdirectory
 First we create a subdirectory with a descriptive name that defines the module. Inside the subdirectory we define the following C# projects:
