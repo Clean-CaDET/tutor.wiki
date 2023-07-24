@@ -1,1 +1,2 @@
-TODO
+This page presents a list of steps for supporting a new use case. These guidelines assume that a completely new feature is introduced to an existing module. Using the [Optional] tag, we point out which steps are not needed under certain circumstances. We assume that all modules required to support the use case exist. If you need to create a new module, follow [Creating a new module](https://github.com/Clean-CaDET/tutor/wiki/Development:-Creating-a-new-module)).
+
