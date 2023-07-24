@@ -31,7 +31,7 @@ This project defines service implementations and the module's domain model. Insi
 [Optional] We define interfaces for infrastructure services next to use case services when the service requires a non-repository infrastructure service. If more than one use case group requires an infrastructure service, we define the `InfrastructureInterfaces` subdirectory in the `UseCases` directory.
 
 ## 4. Populating `Tutor.MODULE_NAME.Infrastructure`
-This project defines repository and other infrastructure services implementations. Inside the project we define the following directories:
+This project defines repository and other infrastructure services implementations. Inside the project we define the following directories and classes:
 1. `Database` contains the following:
    1. `MODULE_NAMEContext.cs` class definition, which inherits `DbContext`, defines `DbSet`s for each domain entity, and overrides `OnModelCreating`. At a minimum, the `OnModelCreating` should include the following line of code: `modelBuilder.HasDefaultSchema(MODULE_NAME);`.
    2. `MODULE_NAMEUnitOfWork.cs` class definition, with the following code:
@@ -57,3 +57,22 @@ This project defines repository and other infrastructure services implementation
 [Optional] We define a new directory when a module requires additional infrastructure services (e.g., email client, HTTP connection).
 
 ## 5. Populating `Tutor.MODULE_NAME.Tests`
+This project defines automated tests. Inside the project we define the following directories and classes:
+1. `Integration` contains subdirectories for each use case group supported by the module. The subdirectories contain integration test classes.
+2. `TestData` contains sql scripts required to setup the test database.
+3. `BaseMODULE_NAMEIntegrationTest.cs` defines a simple class that inherits `BaseWebIntegrationTest<MODULE_NAMETestFactory>` and defines an empty constructor. This class is inherited by all integration tests in this module.
+4. MODULE_NAMETestFactory.cs` defines a simple class that inherits `BaseTestFactory<MODULE_NAMEContext>` and implements the `ReplaceNeededDbContexts` method. This method should redefine all DbContexts the module relies on (i.e., its DbContext and the DbContext of modules that it contacts). The code below illustrates how this can be achieved:
+   ```
+      protected override IServiceCollection ReplaceNeededDbContexts(IServiceCollection services)
+      {
+          var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<MODULE_NAMEContext>));
+          services.Remove(descriptor!);
+          services.AddDbContext<MODULE_NAMEContext>(SetupTestContext());
+
+          descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<OTHER_MODULE_NAMEContext>));
+          services.Remove(descriptor!);
+          services.AddDbContext<OTHER_MODULE_NAMEContext>(SetupTestContext());
+
+          return services;
+      }
+   ```
