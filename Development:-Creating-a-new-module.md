@@ -3,7 +3,7 @@ This page presents a list of steps for creating a new component module and intro
 Starting from the `src` folder, we observe:
 - The `BuildingBlocks` directory, which contains the common classes used by most modules. When introducing a new module, we do not modify this directory.
 - The `Modules` directory, which contains one subdirectory for each module. When introducing a new module, we create a new subdirectory here (described in section 1).
-- The `Tutor.API` project, which contains Controller classes that invoke module services. When introducing a new module, we do not modify this directory.
+- The `Tutor.API` project, which contains Controller classes that invoke module services. When introducing a new module, we slightly modify this project as the final step (discussed in Section 6).
 
 ## 1. Creating the module subdirectory
 First we create a subdirectory with a descriptive name that defines the module. Inside the subdirectory we define the following C# projects:
@@ -76,3 +76,10 @@ This project defines automated tests. Inside the project we define the following
        return services;
    }
    ```
+
+## 6. Expanding `Tutor.API`
+With the module set up, there are two additional steps that tie the module into the complete solution:
+1. The `Tutor.API` project needs to reference `Tutor.MODULE_NAME.API` so that the controllers can contact the module's services. The project also needs to reference `Tutor.MODULE_NAME.Infrastructure` to access the Setup class.
+2. Expand the sole method in the `Startup/ModulesConfiguration.cs` class to include the line `services.ConfigureMODULE_NAMEModule();`.
+
+With this step complete the module is integrated to the Tutor modular monolith.
