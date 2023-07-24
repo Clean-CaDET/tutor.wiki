@@ -44,13 +44,13 @@ This project defines repository and other infrastructure services implementation
    3. `Repositories` directory that includes repository interface implementations.
 2. `MODULE_NAMEStartup.cs` defines the module's dependency injection and service configuration. At a minimum, it should include the following method:
    ```
-    public static IServiceCollection ConfigureCoursesModule(this IServiceCollection services)
-    {
-        SetupMappings(services)
-        SetupCore(services);
-        SetupInfrastructure(services);
-        return services;
-    }
+   public static IServiceCollection ConfigureCoursesModule(this IServiceCollection services)
+   {
+       SetupMappings(services)
+       SetupCore(services);
+       SetupInfrastructure(services);
+       return services;
+   }
    ```
    where `SetupMappings` adds AutoMapper profiles, `SetupCore` adds scoped service implementations to the related interfaces, and `SetupInfrastructure` adds scoped repository implementations for the related interfaces, DbContext, and any additional infrastructure service configurations.
 
@@ -63,16 +63,16 @@ This project defines automated tests. Inside the project we define the following
 3. `BaseMODULE_NAMEIntegrationTest.cs` defines a simple class that inherits `BaseWebIntegrationTest<MODULE_NAMETestFactory>` and defines an empty constructor. This class is inherited by all integration tests in this module.
 4. MODULE_NAMETestFactory.cs` defines a simple class that inherits `BaseTestFactory<MODULE_NAMEContext>` and implements the `ReplaceNeededDbContexts` method. This method should redefine all DbContexts the module relies on (i.e., its DbContext and the DbContext of modules that it contacts). The code below illustrates how this can be achieved:
    ```
-      protected override IServiceCollection ReplaceNeededDbContexts(IServiceCollection services)
-      {
-          var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<MODULE_NAMEContext>));
-          services.Remove(descriptor!);
-          services.AddDbContext<MODULE_NAMEContext>(SetupTestContext());
+   protected override IServiceCollection ReplaceNeededDbContexts(IServiceCollection services)
+   {
+       var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<MODULE_NAMEContext>));
+       services.Remove(descriptor!);
+       services.AddDbContext<MODULE_NAMEContext>(SetupTestContext());
 
-          descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<OTHER_MODULE_NAMEContext>));
-          services.Remove(descriptor!);
-          services.AddDbContext<OTHER_MODULE_NAMEContext>(SetupTestContext());
+       descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<OTHER_MODULE_NAMEContext>));
+       services.Remove(descriptor!);
+       services.AddDbContext<OTHER_MODULE_NAMEContext>(SetupTestContext());
 
-          return services;
-      }
+       return services;
+   }
    ```
