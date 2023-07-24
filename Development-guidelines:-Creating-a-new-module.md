@@ -1,4 +1,5 @@
-This page presents a list of steps for creating a new component module and introducing it to the current Tutor architecture. [Optional] tags indicate circumstances that can change the default steps.
+This page presents a list of steps for creating a new component module and introducing it to the current Tutor architecture. Here we only discuss how to setup the initial module projects and directories and do not examine how to introduce new classes that satisfy use cases. We discuss use case fulfillment in 
+[Optional] tags indicate circumstances that can change the default steps.
 
 Starting from the `src` folder, we observe:
 - The `BuildingBlocks` directory, which contains the common classes used by most modules. When introducing a new module, we do not modify this directory.
@@ -22,4 +23,7 @@ This project defines interfaces for services supported by the module and the DTO
 [Optional] We can further segregate the `Dtos` directory When a module has a complex domain model and many DTO classes. The subdirectory names will likely match the subdirectories in `Tutor.MODULE_NAME.Core/Domain` directory.
 
 ## 3. Populating `Tutor.MODULE_NAME.Core`
-This project defines interfaces for services supported by the module and the DTO classes that are accepted or returned by these interfaces. Inside the project we define the following directories:
+This project defines service implementations and the module's domain model. Inside the project we define the following directories:
+1. `Domain` contains classes that make up the domain model.
+2. `Mappers` contains `AutoMapper` profile definitions used to map domain model objects to DTOs and vice-versa.
+2. `Mappers` contains subdirectories that group interface definitions. Each subdirectory is named after a group of use cases supported by the module.
