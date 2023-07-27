@@ -3,7 +3,8 @@ This page presents a list of steps for creating a new component module and intro
 Starting from the `src` folder, we observe:
 - The `BuildingBlocks` directory, which contains the common classes used by most modules. When introducing a new module, we do not modify this directory.
 - The `Modules` directory, which contains one subdirectory for each module. When introducing a new module, we create a new subdirectory here (described in section 1).
-- The `Tutor.API` project, which contains Controller classes that invoke module services. When introducing a new module, we slightly modify this project as the final step (discussed in Section 6).
+- The `Tutor.API` project, which contains Controller classes that invoke module services. When introducing a new module, we slightly modify this project (discussed in Section 5).
+- The `Tutor.Architecture.Tests` project, which contains automated tests that ensure the architectural conventions are adhered to. When introducing a new module, we slightly modify this project (discussed in Section 6).
 
 **Important**: When in doubt on how to complete a specific step, consult existing modules.
 
@@ -84,6 +85,8 @@ This project defines automated tests. Inside the project we define the following
    }
    ```
 4. `BaseMODULE_NAMEIntegrationTest.cs` defines a simple class that inherits `BaseWebIntegrationTest<MODULE_NAMETestFactory>` and defines an empty constructor. This class is inherited by all integration tests in this module.
+
+The final step entails registering the new module with the `Tutor.Architecture.Tests` tests. This includes finding the `ModuleTests.cs` file and adding the module name at the very end of the file, following the pattern used for other modules.
 
 With this step complete the module is integrated to the Tutor modular monolith.
 
