@@ -5,6 +5,8 @@ Starting from the `src` folder, we observe:
 - The `Modules` directory, which contains one subdirectory for each module. When introducing a new module, we create a new subdirectory here (described in section 1).
 - The `Tutor.API` project, which contains Controller classes that invoke module services. When introducing a new module, we slightly modify this project as the final step (discussed in Section 6).
 
+**Important**: When in doubt on how to complete a specific step, consult existing modules.
+
 ## 1. Creating the module subdirectory
 First we create a subdirectory with a descriptive name that defines the module. Inside the subdirectory we define the following C# projects:
 1. `Tutor.MODULE_NAME.API` class library. The project has a dependency on `Tutor.BuildingBlocks.Core`.
@@ -57,12 +59,16 @@ This project defines repository and other infrastructure services implementation
 
 [Optional] We define a new directory when a module requires additional infrastructure services (e.g., email client, HTTP connection).
 
-## 5. Populating `Tutor.MODULE_NAME.Tests`
+## 5. Expanding `Tutor.API`
+With the module set up, there are two additional steps that tie the module into the complete solution:
+1. The `Tutor.API` project needs to reference `Tutor.MODULE_NAME.API` so that the controllers can contact the module's services. The project also needs to reference `Tutor.MODULE_NAME.Infrastructure` to access the Setup class.
+2. Expand the sole method in the `Startup/ModulesConfiguration.cs` class to include the line `services.ConfigureMODULE_NAMEModule();`.
+
+## 6. Populating `Tutor.MODULE_NAME.Tests`
 This project defines automated tests. Inside the project we define the following directories and classes:
 1. `Integration` contains subdirectories for each use case group supported by the module. The subdirectories contain integration test classes.
 2. `TestData` contains sql scripts required to setup the test database.
-3. `BaseMODULE_NAMEIntegrationTest.cs` defines a simple class that inherits `BaseWebIntegrationTest<MODULE_NAMETestFactory>` and defines an empty constructor. This class is inherited by all integration tests in this module.
-4. MODULE_NAMETestFactory.cs` defines a simple class that inherits `BaseTestFactory<MODULE_NAMEContext>` and implements the `ReplaceNeededDbContexts` method. This method should redefine all DbContexts the module relies on (i.e., its DbContext and the DbContext of modules that it contacts). The code below illustrates how this can be achieved:
+3. MODULE_NAMETestFactory.cs` defines a simple class that inherits `BaseTestFactory<MODULE_NAMEContext>` and implements the `ReplaceNeededDbContexts` method. This method should redefine all DbContexts the module relies on (i.e., its DbContext and the DbContext of modules that it contacts). The code below illustrates how this can be achieved:
    ```
    protected override IServiceCollection ReplaceNeededDbContexts(IServiceCollection services)
    {
@@ -77,10 +83,8 @@ This project defines automated tests. Inside the project we define the following
        return services;
    }
    ```
-
-## 6. Expanding `Tutor.API`
-With the module set up, there are two additional steps that tie the module into the complete solution:
-1. The `Tutor.API` project needs to reference `Tutor.MODULE_NAME.API` so that the controllers can contact the module's services. The project also needs to reference `Tutor.MODULE_NAME.Infrastructure` to access the Setup class.
-2. Expand the sole method in the `Startup/ModulesConfiguration.cs` class to include the line `services.ConfigureMODULE_NAMEModule();`.
+4. `BaseMODULE_NAMEIntegrationTest.cs` defines a simple class that inherits `BaseWebIntegrationTest<MODULE_NAMETestFactory>` and defines an empty constructor. This class is inherited by all integration tests in this module.
 
 With this step complete the module is integrated to the Tutor modular monolith.
+
+Remember, when in doubt, consult the code of existing modules.
