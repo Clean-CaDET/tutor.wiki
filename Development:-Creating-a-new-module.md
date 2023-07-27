@@ -68,7 +68,7 @@ With the module set up, there are two additional steps that tie the module into 
 This project defines automated tests. Inside the project we define the following directories and classes:
 1. `Integration` contains subdirectories for each use case group supported by the module. The subdirectories contain integration test classes.
 2. `TestData` contains sql scripts required to setup the test database.
-3. MODULE_NAMETestFactory.cs` defines a simple class that inherits `BaseTestFactory<MODULE_NAMEContext>` and implements the `ReplaceNeededDbContexts` method. This method should redefine all DbContexts the module relies on (i.e., its DbContext and the DbContext of modules that it contacts). The code below illustrates how this can be achieved:
+3. `MODULE_NAMETestFactory.cs` defines a simple class that inherits `BaseTestFactory<MODULE_NAMEContext>` and implements the `ReplaceNeededDbContexts` method. This method should redefine all DbContexts the module relies on (i.e., its DbContext and the DbContext of modules that it contacts). The code below illustrates how this can be achieved:
    ```
    protected override IServiceCollection ReplaceNeededDbContexts(IServiceCollection services)
    {
