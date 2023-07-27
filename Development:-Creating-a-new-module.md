@@ -25,15 +25,16 @@ This project defines interfaces for services supported by the module and the DTO
 This project defines service implementations and the module's domain model. Inside the project we define the following directories:
 1. `Domain` contains classes that make up the domain model. It includes a subdirectory named `RepositoryInterfaces`.
 2. `Mappers` contains `AutoMapper` profile definitions used to map domain model objects to DTOs and vice-versa.
-3. `UseCases` contains subdirectories that group service interface implementations. Each subdirectory is named after a group of use cases supported by the module. Here we also define the `IUnitOfWork.cs` interface with the following minimal code: `public interface IMODULE_NAMEUnitOfWork : IUnitOfWork {}`
+3. `UseCases` contains subdirectories that group service interface implementations. Each subdirectory is named after a group of use cases supported by the module. Here we also define the `IMODULE_NAMEUnitOfWork.cs` interface with the following minimal code: `public interface IMODULE_NAMEUnitOfWork : IUnitOfWork {}`
 
 [Optional] We introduce subdirectories to the `Domain` directory when the module's domain is complex and can be segregated into logical units (e.g., aggregates).
+
 [Optional] We define interfaces for infrastructure services next to use case services when the service requires a non-repository infrastructure service. If more than one use case group requires an infrastructure service, we define the `InfrastructureInterfaces` subdirectory in the `UseCases` directory.
 
 ## 4. Populating `Tutor.MODULE_NAME.Infrastructure`
 This project defines repository and other infrastructure services implementations. Inside the project we define the following directories and classes:
 1. `Database` contains the following:
-   1. `MODULE_NAMEContext.cs` class definition, which inherits `DbContext`, defines `DbSet`s for each domain entity, and overrides `OnModelCreating`. At a minimum, the `OnModelCreating` should include the following line of code: `modelBuilder.HasDefaultSchema(MODULE_NAME);`.
+   1. `MODULE_NAMEContext.cs` class definition, which inherits `DbContext`, defines `DbSet`s for each domain entity, and overrides `OnModelCreating`. At a minimum, the `OnModelCreating` should include the following line of code: `modelBuilder.HasDefaultSchema(MODULE_NAME);`. The schema name should be `camelCase`.
    2. `MODULE_NAMEUnitOfWork.cs` class definition, with the following code:
       ```
       public class MODULE_NAMEUnitOfWork : UnitOfWork<MODULE_NAMEContext>, IMODULE_NAMEUnitOfWork
@@ -44,15 +45,15 @@ This project defines repository and other infrastructure services implementation
    3. `Repositories` directory that includes repository interface implementations.
 2. `MODULE_NAMEStartup.cs` defines the module's dependency injection and service configuration. At a minimum, it should include the following method:
    ```
-   public static IServiceCollection ConfigureCoursesModule(this IServiceCollection services)
+   public static IServiceCollection ConfigureMODULE_NAMEModule(this IServiceCollection services)
    {
-       SetupMappings(services)
+       services.AddAutoMapper(typeof(MODULEProfile).Assembly);
        SetupCore(services);
        SetupInfrastructure(services);
        return services;
    }
    ```
-   where `SetupMappings` adds AutoMapper profiles, `SetupCore` adds scoped service implementations to the related interfaces, and `SetupInfrastructure` adds scoped repository implementations for the related interfaces, DbContext, and any additional infrastructure service configurations.
+   where the first line sets up AutoMapper profiles (one profile should be listed even if multiple profiles exist as the code references the assembly), `SetupCore` adds scoped service implementations to the related interfaces, and `SetupInfrastructure` adds scoped repository implementations for the related interfaces, DbContext, and any additional infrastructure service configurations.
 
 [Optional] We define a new directory when a module requires additional infrastructure services (e.g., email client, HTTP connection).
 
