@@ -26,27 +26,41 @@ Before doing any coding, it is vital to decompose the work into small, end-to-en
 Regardless, we start development using the smallest and simplest user story to set up the end-to-end class interaction.
 
 ## 1. Defining `Tutor.API` controllers
-We create a controller class that will handle requests from the client application. The controller code is trivial and the challenge is identifying where to place it. We adhere to the following algorithm:
+We create a controller class that will handle requests from the client application. First we identifying where to place the new controller and then we introduce the starting code. We adhere to the following algorithm:
 1. Identify which user role will invoke the controller and open the related subdirectory.
 2. Identify which use case group the new functionality best fits in and open the related subdirectory.
    1. If the new feature aims to support completely new use cases, we create a new folder.
    2. If the existing folder has many classes, consider creating a subdirectory that can group a part of the controllers around a logical subset of use cases.
+3. With the folder chosen, select a suitable `NAME` and create a `NAMEController.cs` file. Inside, place the following starting code:
+   ```csharp
+   [Authorize(Policy = "ROLEPolicy")]
+   [Route("api/ROUTE")]
+   public class NAMEController : BaseApiController
+   {
+   
+   }
+   ```
+   where we replace the `ROLE`, `ROUTE`, and `NAME` with suitable strings.
+4. Add a single endpoint with the following code:
+   ```csharp
+   [HTTP_METHOD]
+   public ActionResult<OUTPUT_DTO> METHOD_NAME(INPUT_DTO)
+   {
+       Result result = null;
+       return CreateResponse(result);
+   }
+   ```
+   and select an HTTP_METHOD and define a METHOD_NAME that make sense.
+5. Design the `OUTPUT_DTO` and `INPUT_DTO` data structure. This step is often easier said than done, as it requires understanding the requirement fully. If unsure, ask yourself:
+   1. Where is the user located in the front-end application when invoking this endpoint? The answer reveals what the front-end can easily send.
+   2. What does the user expect to see when the endpoint responds? The answer reveals the structure of the `OUTPUT_DTO`.
+   3. What does the system need to deliver `OUTPUT_DTO`, that the front-end can provide without much trouble (based on question 1)? The answer reveals the structure of the `INPUT_DTO`.
+6. Unless `OUTPUT_DTO` or `INPUT_DTO` are primitive types (e.g., `int id`), create the needed classes. At this point the classes can be set next to the `Controller` class and we will move them later in the process.
 
-With the folder chosen, we select a suitable `NAME` and create a `NAMEController.cs` file. Inside we place the following starting code:
-```csharp
-[Authorize(Policy = "ROLEPolicy")]
-[Route("api/ROUTE")]
-public class NAMEController : BaseApiController
-{
-    
-}
-```
-where we replace the `ROLE`, `ROUTE`, and `NAME` with suitable strings.
-
-## 1. Expanding `Tutor.MODULE_NAME.API`
+## 2. Defining `Tutor.MODULE_NAME.Tests` integration tests.
 TODO
 
-## 3. Defining `Tutor.MODULE_NAME.Tests` integration tests.
+## 3. Expanding `Tutor.MODULE_NAME.API`
 TODO
 
 ## 4. Expanding `Tutor.MODULE_NAME.Core`
