@@ -57,8 +57,29 @@ We create a controller class that will handle requests from the client applicati
    3. What does the system need to deliver `OUTPUT_DTO`, that the front-end can provide without much trouble (based on question 1)? The answer reveals the structure of the `INPUT_DTO`.
 6. Unless `OUTPUT_DTO` or `INPUT_DTO` are primitive types (e.g., `int id`), create the needed classes. At this point the classes can be set next to the `Controller` class and we will move them later in the process.
 
-## 2. Defining `Tutor.MODULE_NAME.Tests` integration tests.
-TODO
+## 2. Defining initial `Tutor.MODULE_NAME.Tests` integration tests.
+Following TDD, the next step is to verify our requirements, `OUTPUT_DTO`, and `INPUT_DTO` understanding by writing integration tests using the following algorithm:
+
+1. Identify which module will primarily satisfy the new endpoint. Open its `Tests\Integration\USE_CASE_GROUP` folder.
+2. Define a new test class with the following code:
+   ```csharp
+   [Collection("Sequential")]
+   public class CLASS_NAMETests : BaseMODULE_NAMEIntegrationTest
+   {
+       public CLASS_NAMETests(MODULE_NAMETestFactory factory) : base(factory) { }
+
+
+       private CLASS_NAMEController CreateController(IServiceScope scope, string id)
+       {
+           return new CLASS_NAMEController()
+           {
+               ControllerContext = BuildContext(id, "USER_ROLE")
+           };
+       }
+   }
+   ```
+   and replace the `CLASS_NAME`, `MODULE_NAME`, and `USER_ROLE` to match the intent.
+The 
 
 ## 3. Expanding `Tutor.MODULE_NAME.API`
 TODO
