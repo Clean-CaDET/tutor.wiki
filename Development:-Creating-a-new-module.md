@@ -39,7 +39,7 @@ This project defines repository and other infrastructure services implementation
 1. `Database` contains the following:
    1. `MODULE_NAMEContext.cs` class definition, which inherits `DbContext`, defines `DbSet`s for each domain entity, and overrides `OnModelCreating`. At a minimum, the `OnModelCreating` should include the following line of code: `modelBuilder.HasDefaultSchema(MODULE_NAME);`. The schema name should be `camelCase`.
    2. `MODULE_NAMEUnitOfWork.cs` class definition, with the following code:
-      ```
+      ```csharp
       public class MODULE_NAMEUnitOfWork : UnitOfWork<MODULE_NAMEContext>, IMODULE_NAMEUnitOfWork
       {
           public MODULE_NAMEUnitOfWork(MODULE_NAMEContext dbContext) : base(dbContext) {}
@@ -47,7 +47,7 @@ This project defines repository and other infrastructure services implementation
       ```
    3. `Repositories` directory that includes repository interface implementations.
 2. `MODULE_NAMEStartup.cs` defines the module's dependency injection and service configuration. At a minimum, it should include the following method:
-   ```
+   ```csharp
    public static IServiceCollection ConfigureMODULE_NAMEModule(this IServiceCollection services)
    {
        services.AddAutoMapper(typeof(MODULEProfile).Assembly);
@@ -70,7 +70,7 @@ This project defines automated tests. Inside the project we define the following
 1. `Integration` contains subdirectories for each use case group supported by the module. The subdirectories contain integration test classes.
 2. `TestData` contains sql scripts required to setup the test database.
 3. `MODULE_NAMETestFactory.cs` defines a simple class that inherits `BaseTestFactory<MODULE_NAMEContext>` and implements the `ReplaceNeededDbContexts` method. This method should redefine all DbContexts the module relies on (i.e., its DbContext and the DbContext of modules that it contacts). The code below illustrates how this can be achieved:
-   ```
+   ```csharp
    protected override IServiceCollection ReplaceNeededDbContexts(IServiceCollection services)
    {
        var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<MODULE_NAMEContext>));
