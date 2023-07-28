@@ -12,12 +12,38 @@ Starting from the `src` folder, we observe:
 
 # Supporting completely new features
 
-The following steps can be executed in any order. However, we recommend following the listed order, which adheres to TDD practices and has proven useful for creating a better solution design.
+The following steps can be executed in any order when you gain experience with the solution's structure. However, we recommend following the listed order at first, as it adheres to TDD best practices and helps create a better feature design.
+
+## 0. Decompose the envisioned feature into small user stories.
+
+Depending on the starting requirement, the planned development might require creating a single endpoint that offers simple functionality, supporting CRUD operations for an entity or two, or building a sophisticated feature that serves multiple users and performs complex logic.
+
+Before doing any coding, it is vital to decompose the work into small, end-to-end, chunks of functionality that a single user role can invoke. There are two considerations at this point:
+
+1. If the work presumes complex domain logic, it is helpful to create an initial design of the domain model (which will eventually be placed in the `Module.Core.Domain` namespace) using a class diagram. The diagram should communicate how the envisioned model will support the planned feature.
+2. If the work presumes novel technical concerns (e.g., security, communication with external systems), it is helpful to create a sequence diagram that starts at the coordinating service class (which will eventually be placed in the `Module.Core.UseCases` namespace) and explains the coordination between the domain objects and infrastructure services.
+
+Regardless, we start development using the smallest and simplest user story to set up the end-to-end class interaction.
+
+## 1. Defining `Tutor.API` controllers
+We create a controller class that will handle requests from the client application. The controller code is trivial and the challenge is identifying where to place it. We adhere to the following algorithm:
+1. Identify which user role will invoke the controller and open the related subdirectory.
+2. Identify which use case group the new functionality best fits in and open the related subdirectory.
+   1. If the new feature aims to support completely new use cases, we create a new folder.
+   2. If the existing folder has many classes, consider creating a subdirectory that can group a part of the controllers around a logical subset of use cases.
+
+With the folder chosen, we select a suitable `NAME` and create a `NAMEController.cs` file. Inside we place the following starting code:
+```csharp
+[Authorize(Policy = "ROLEPolicy")]
+[Route("api/ROUTE")]
+public class NAMEController : BaseApiController
+{
+    
+}
+```
+where we replace the `ROLE`, `ROUTE`, and `NAME` with suitable strings.
 
 ## 1. Expanding `Tutor.MODULE_NAME.API`
-TODO
-
-## 2. Defining `Tutor.API` controllers
 TODO
 
 ## 3. Defining `Tutor.MODULE_NAME.Tests` integration tests.
