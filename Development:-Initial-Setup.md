@@ -10,10 +10,10 @@ When starting work on the Tutor platform, there are several preparatory steps th
    1. Creating a database whose name matches the connection strings defined in `Tutor.BuildingBlocks.Infrastructure/Database/DbConnectionStringBuilder`.
    2. Creating the initial schemas through PgAdmin using the following commands:
    ```
-   CREATE SCHEMA "stakeholders"
-   CREATE SCHEMA "courses"
-   CREATE SCHEMA "knowledgeComponents"
-   CREATE SCHEMA "learningUtils"
+   CREATE SCHEMA "stakeholders";
+   CREATE SCHEMA "courses";
+   CREATE SCHEMA "knowledgeComponents";
+   CREATE SCHEMA "learningUtils";
    ```
    3. Running the following commands in the package manager console:
    ```
@@ -28,4 +28,5 @@ When starting work on the Tutor platform, there are several preparatory steps th
 
    Add-Migration -Name Init -Context LearningUtilsContext -Project Tutor.LearningUtils.Infrastructure -StartupProject Tutor.API
    Update-Database -Context LearningUtilsContext -Project Tutor.LearningUtils.Infrastructure -StartupProject Tutor.API
+   
    ```
