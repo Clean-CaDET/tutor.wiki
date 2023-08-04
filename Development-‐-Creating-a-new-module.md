@@ -1,4 +1,4 @@
-This page presents a list of steps for creating a new component module and introducing it to the current Tutor architecture. Here we only discuss how to setup the initial module projects and directories and do not examine how to introduce new classes that satisfy use cases (for this, examine [Creating a new feature](https://github.com/Clean-CaDET/tutor/wiki/Development:-Creating-a-new-feature)).
+This page presents a list of steps for creating a new component module and introducing it to the current Tutor architecture. Here we only discuss how to setup the initial module projects and directories and do not examine how to introduce new classes that satisfy use cases (for this, examine [Creating a new feature](https://github.com/Clean-CaDET/tutor/wiki/Development-%E2%80%90-Creating-a-new-feature)).
  
 Starting from the `src` folder, we observe:
 - The `BuildingBlocks` directory, which contains the common classes used by most modules. When introducing a new module, we do not modify this directory.
