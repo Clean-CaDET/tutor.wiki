@@ -25,7 +25,7 @@ Before doing any coding, it is vital to decompose the work into small, end-to-en
 
 Regardless, we start development using the smallest and simplest user story to set up the end-to-end class interaction.
 
-## 1a. Generating a new feature
+## 1. Generating a new feature
 We created a simple code generator to support developing a new feature. Through an interactive console UI, it collects the following input information:
 * The **ROLE** of the user that will invoke the new feature, used for positioning the Controller.
 * The primary **MODULE** that will support the new feature, used for positioning most of the files.
@@ -35,14 +35,13 @@ We created a simple code generator to support developing a new feature. Through 
 
 The output is a set of generated classes that are integrated into the project. These include the Controller, Dto, Service interface, Service implementation, Domain class, Repository interface (for basic services), Repository implementation (for basic services), Command tests, and Query tests.
 
-The interactive script activated by running the command `python use-case.py` in the `scripts/codegen` folder. What follows is an image of the script in action.
+The interactive script activated by running the command `python ./use-case.py` in the `scripts/codegen` folder. What follows is an image of the script in action.
 
 [[/images/development/code-gen.png|"New feature code generator."]]
 
 **Important**: The code generator should be used when all or most of the files are required by the new development. When you only need a few files from the list above (e.g., a new controller that will invoke an existing service or a few additional domain and DTO classes to expand an existing service) create the files manually.
 
-## 1b. Glue the generated code to the project
-There are a few manual steps that need to be performed to finalize the initial setup:
+After generating the code, there are a few manual steps that need to be performed to finalize the setup:
 
 1. Open the `Tutor.MODULE.Core/Mappers` directory, find the most suitable mapper based on your domain class, and add the following lines of code:
    1. If the system serves the new entity (e.g., through HTTP GET requests), add `CreateMap<NAME, NAMEDto>();`
@@ -56,9 +55,9 @@ There are a few manual steps that need to be performed to finalize the initial s
 4. Ensure the solution builds and fix any naming issues that might arise.
 
 ## 2. Write a new test case
-Following TDD, we start with writing a test that will inevitably fail at first. The goal is to ensure we understand the requirements and specifically how the system should react to the user's action, what output and side effects it should produce based on the user's input. We perform the following steps:
+Following TDD, we start with writing a test that will inevitably fail at first. The goal is to **ensure we understand what the requirement is** and specifically how the system should react to the user's action, what output and side effects it should produce based on the user's input.
 
-1. Find the `Tutor.MODULE.Tests/Integration/USE_CASE_GROUP` directory and open either the newly generated Command or Query tests (based on the requirement).
+Find the `Tutor.MODULE.Tests/Integration/USE_CASE_GROUP` directory and open either the newly generated Command or Query tests (based on the requirement).
 
 ### 2a. Writing a query test
 Query tests are related to read operations, where we are not transforming the system, but asking it to answer a question. For example, a read operation includes getting a list of entities to display to the user. When writing query tests, perform the following steps:
@@ -81,6 +80,8 @@ Query tests are related to read operations, where we are not transforming the sy
 3. Replace TODO2 with a method call. The Controller does not have the new method, and you can use the IDE to generate the method once you have a good name and a general idea regarding its parameters. The name should reflect the action that the user invokes.
 4. Replace TODO3 with the return type. For simple services this will likely be the `NAMEDto`, `List<NAMEDto>`, or `PagedResult<NAMEDto>`.
 5. Replace TODO4 with assertions that will validate the correctness of the `result` properties. As you think about what is expected from the system you can add new properties to NAMEDto directly in the test code and use the IDE to generate the properties in the class.
+
+**Important**: Steps 2 to 5 should 
 
 ### 2b. Writing a command test
 
