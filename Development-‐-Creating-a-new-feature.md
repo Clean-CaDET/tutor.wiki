@@ -55,10 +55,35 @@ There are a few manual steps that need to be performed to finalize the initial s
 3. Open the `Tutor.MODULE.Infrastructure/Database` directory. Open the `MODULEContexts.cs` file to add a new DbSet using the code `public DbSet<NAME> NAMEs { get; set; }`.
 4. Ensure the solution builds and fix any naming issues that might arise.
 
-## 2. Write a new test
-Following TDD, we start with writing a test that will inevitably fail at first. The goal is to ensure we understand the requirements and specifically how the system should react to the user's action, and what output and side effects it should produce based on the user's input. We perform the following steps:
+## 2. Write a new test case
+Following TDD, we start with writing a test that will inevitably fail at first. The goal is to ensure we understand the requirements and specifically how the system should react to the user's action, what output and side effects it should produce based on the user's input. We perform the following steps:
 
-1. Find the `Tutor.MODULE.Tests/Integration/USE_CASE_GROUP` directory and start with either the newly generated Command or Query tests (based on the requirement).
+1. Find the `Tutor.MODULE.Tests/Integration/USE_CASE_GROUP` directory and open either the newly generated Command or Query tests (based on the requirement).
+
+### 2a. Writing a query test
+Query tests are related to read operations, where we are not transforming the system, but asking it to answer a question. For example, a read operation includes getting a list of entities to display to the user. When writing query tests, perform the following steps:
+
+1. Paste the following starting code:
+   ```csharp
+   [Fact]
+   public void TODO1()
+   {
+     using var scope = Factory.Services.CreateScope();
+     var controller = CreateController(scope);
+
+     var result = ((OkObjectResult)controller.TODO2.Result)?.Value as TODO3;
+
+     result.ShouldNotBeNull();
+     TODO4
+   }
+   ```
+2. Replace TODO1 with a `snake_case` name for the test, which describes the expected system's capability that's being tested (e.g., `Gets_enrolled_learners`, `Counts_inactive_learners`, `Validates_enrollment_conclusion_request`).
+3. Replace TODO2 with a method call. The Controller does not have the new method, and you can use the IDE to generate the method once you have a good name and a general idea regarding its parameters. The name should reflect the action that the user invokes.
+4. Replace TODO3 with the return type. For simple services this will likely be the `NAMEDto`, `List<NAMEDto>`, or `PagedResult<NAMEDto>`.
+5. Replace TODO4 with assertions that will validate the correctness of the `result` properties. As you think about what is expected from the system you can add new properties to NAMEDto directly in the test code and use the IDE to generate the properties in the class.
+
+### 2b. Writing a command test
+
 
 ## 3. Expanding `Tutor.MODULE_NAME.API`
 TODO
@@ -68,3 +93,6 @@ TODO
 
 ## 5. Expanding `Tutor.MODULE_NAME.Infrastructure`
 TODO
+
+## 6. Resolve any remaining TODO comments
+Search and resolve.
