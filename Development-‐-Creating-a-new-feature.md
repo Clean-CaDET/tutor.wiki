@@ -8,7 +8,7 @@ Starting from the `src` folder, we observe:
 - The `Tutor.API` project, which contains Controller classes that invoke module services. When creating a new feature, we define the needed controller classes in this project.
 - The `Tutor.Architecture.Tests` project, which contains automated tests that ensure the architectural conventions are adhered to. When introducing a new feature, we do not modify this project (but we run its tests).
 
-**Important**: When in doubt on how to complete a specific step, consult existing modules.
+**Important**: When in doubt on how to complete a specific step, consult existing code.
 
 # Supporting completely new features
 
@@ -25,75 +25,40 @@ Before doing any coding, it is vital to decompose the work into small, end-to-en
 
 Regardless, we start development using the smallest and simplest user story to set up the end-to-end class interaction.
 
-## 1. Generating a new feature
+## 1a. Generating a new feature
 We created a simple code generator to support developing a new feature. Through an interactive console UI, it collects the following input information:
-* The **role** of the user that will invoke the new feature, used for positioning the Controller.
-* The primary **module** that will support the new feature, used for positioning most of the files.
-* The **use case group** that the new feature expands, used for positioning most of the files.
-* The **type of service** (CRUD or basic), used for generating the starting code.
-* The primary **entity name**, used for naming all files and code identifiers.
+* The **ROLE** of the user that will invoke the new feature, used for positioning the Controller.
+* The primary **MODULE** that will support the new feature, used for positioning most of the files.
+* The **USE_CASE_GROUP** that the new feature expands, used for positioning most of the files.
+* The **SERVICE_TYPE** (CRUD or basic), used for generating the starting code.
+* The primary entity **NAME**, used for naming all files and code identifiers.
 
 The output is a set of generated classes that are integrated into the project. These include the Controller, Dto, Service interface, Service implementation, Domain class, Repository interface (for basic services), Repository implementation (for basic services), Command tests, and Query tests.
 
 The interactive script activated by running the command `python use-case.py` in the `scripts/codegen` folder. What follows is an image of the script in action.
 
+[[/images/development/code-gen.png|"New feature code generator."]]
 
+**Important**: The code generator should be used when all or most of the files are required by the new development. When you only need a few files from the list above (e.g., a new controller that will invoke an existing service or a few additional domain and DTO classes to expand an existing service) create the files manually.
 
-## 1. Defining `Tutor.API` controllers
-We create a controller class that will handle requests from the client application. First we identifying where to place the new controller and then we introduce the starting code. We adhere to the following algorithm:
-1. Identify which user role will invoke the controller and open the related subdirectory.
-2. Identify which use case group the new functionality best fits in and open the related subdirectory.
-   1. If the new feature aims to support completely new use cases, we create a new folder.
-   2. If the existing folder has many classes, consider creating a subdirectory that can group a part of the controllers around a logical subset of use cases.
-3. With the folder chosen, select a suitable `NAME` and create a `NAMEController.cs` file. Inside, place the following starting code:
-   ```csharp
-   [Authorize(Policy = "ROLEPolicy")]
-   [Route("api/ROUTE")]
-   public class NAMEController : BaseApiController
-   {
-   
-   }
-   ```
-   where we replace the `ROLE`, `ROUTE`, and `NAME` with suitable strings.
-4. Add a single endpoint with the following code:
-   ```csharp
-   [HTTP_METHOD]
-   public ActionResult<OUTPUT_DTO> METHOD_NAME(INPUT_DTO)
-   {
-       Result result = null;
-       return CreateResponse(result);
-   }
-   ```
-   and select an HTTP_METHOD and define a METHOD_NAME that make sense.
-5. Design the `OUTPUT_DTO` and `INPUT_DTO` data structure. This step is often easier said than done, as it requires understanding the requirement fully. If unsure, ask yourself:
-   1. Where is the user located in the front-end application when invoking this endpoint? The answer reveals what the front-end can easily send.
-   2. What does the user expect to see when the endpoint responds? The answer reveals the structure of the `OUTPUT_DTO`.
-   3. What does the system need to deliver `OUTPUT_DTO`, that the front-end can provide without much trouble (based on question 1)? The answer reveals the structure of the `INPUT_DTO`.
-6. Unless `OUTPUT_DTO` or `INPUT_DTO` are primitive types (e.g., `int id`), create the needed classes. At this point the classes can be set next to the `Controller` class and we will move them later in the process.
+## 1b. Glue the generated code to the project
+There are a few manual steps that need to be performed to finalize the initial setup:
 
-## 2. Defining initial `Tutor.MODULE_NAME.Tests` integration tests.
-Following TDD, the next step is to verify our requirements, `OUTPUT_DTO`, and `INPUT_DTO` understanding by writing integration tests using the following algorithm:
+1. Open the `Tutor.MODULE.Core/Mappers` directory, find the most suitable mapper based on your domain class, and add the following lines of code:
+   1. If the system serves the new entity (e.g., through HTTP GET requests), add `CreateMap<NAME, NAMEDto>();`
+   2. If the system receives the new entity (e.g., through HTTP POST or PUT requests) add `CreateMap<NAMEDto, NAME>();`
+2. Open the `Tutor.MODULE.Infrastructure` directory. Open the `MODULEStartup.cs` file to add dependency injection and:
+   1. Expand the `SetupCore` method with `services.AddScoped<IInstructorService, InstructorService>();`
+   2. Expand the `SetupInfrastructure` method with:
+      1. `services.AddScoped(typeof(ICrudRepository<NAME>), typeof(CrudDatabaseRepository<NAME, MODULEContext>));` if the generated service is CRUD.
+      2. `services.AddScoped<INAMERepository, NAMERepository>();` if the generated service is basic (not CRUD).
+3. Open the `Tutor.MODULE.Infrastructure/Database` directory. Open the `MODULEContexts.cs` file to add a new DbSet using the code `public DbSet<NAME> NAMEs { get; set; }`.
+4. Ensure the solution builds and fix any naming issues that might arise.
 
-1. Identify which module will primarily satisfy the new endpoint. Open its `Tests\Integration\USE_CASE_GROUP` folder.
-2. Define a new test class with the following code:
-   ```csharp
-   [Collection("Sequential")]
-   public class CLASS_NAMETests : BaseMODULE_NAMEIntegrationTest
-   {
-       public CLASS_NAMETests(MODULE_NAMETestFactory factory) : base(factory) { }
+## 2. Write a new test
+Following TDD, we start with writing a test that will inevitably fail at first. The goal is to ensure we understand the requirements and specifically how the system should react to the user's action, and what output and side effects it should produce based on the user's input. We perform the following steps:
 
-
-       private CLASS_NAMEController CreateController(IServiceScope scope, string id)
-       {
-           return new CLASS_NAMEController()
-           {
-               ControllerContext = BuildContext(id, "USER_ROLE")
-           };
-       }
-   }
-   ```
-   and replace the `CLASS_NAME`, `MODULE_NAME`, and `USER_ROLE` to match the intent.
-The 
+1. Find the `Tutor.MODULE.Tests/Integration/USE_CASE_GROUP` directory and start with either the newly generated Command or Query tests (based on the requirement).
 
 ## 3. Expanding `Tutor.MODULE_NAME.API`
 TODO
