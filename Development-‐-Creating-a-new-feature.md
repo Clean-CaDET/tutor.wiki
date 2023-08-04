@@ -62,29 +62,62 @@ Find the `Tutor.MODULE.Tests/Integration/USE_CASE_GROUP` directory and open eith
 ### 2a. Writing a query test
 Query tests are related to read operations, where we are not transforming the system, but asking it to answer a question. For example, a read operation includes getting a list of entities to display to the user. When writing query tests, perform the following steps:
 
-1. Paste the following starting code:
+1. Define the following starting code:
    ```csharp
    [Fact]
    public void TODO1()
    {
+     // Arrange
      using var scope = Factory.Services.CreateScope();
      var controller = CreateController(scope);
 
+     // Act
      var result = ((OkObjectResult)controller.TODO2.Result)?.Value as TODO3;
 
+     // Assert
      result.ShouldNotBeNull();
      TODO4
    }
    ```
 2. Replace TODO1 with a `snake_case` name for the test, which describes the expected system's capability that's being tested (e.g., `Gets_enrolled_learners`, `Counts_inactive_learners`, `Validates_enrollment_conclusion_request`).
-3. Replace TODO2 with a method call. The Controller does not have the new method, and you can use the IDE to generate the method once you have a good name and a general idea regarding its parameters. The name should reflect the action that the user invokes.
+3. Replace TODO2 with a method call. The Controller does not have the new method, and you can use the IDE to generate the method once you have a good name and a general idea regarding its parameters. The name should reflect the action that the user invokes. If the method requires input parameters, define them at the end of the arrange section.
 4. Replace TODO3 with the return type. For simple services this will likely be the `NAMEDto`, `List<NAMEDto>`, or `PagedResult<NAMEDto>`.
 5. Replace TODO4 with assertions that will validate the correctness of the `result` properties. As you think about what is expected from the system you can add new properties to NAMEDto directly in the test code and use the IDE to generate the properties in the class.
 
-**Important**: Steps 2 to 5 should 
+**Important**: We should take our time completing steps 2 through 5. The goal is to understand the requirement and, in the case of queries, the information the user is expecting from the system.
 
 ### 2b. Writing a command test
+Command tests are related to operations that change the system's state (e.g., create, update, delete data, send notifications or emails). When writing command tests, perform the following steps:
 
+1. Define the following starting code:
+   ```csharp
+   [Fact]
+   public void TODO1()
+   {
+     // Arrange
+     using var scope = Factory.Services.CreateScope();
+     var controller = CreateController(scope);
+     var dbContext = scope.ServiceProvider.GetRequiredService<StakeholdersContext>();
+
+     // Act
+     dbContext.Database.BeginTransaction();
+     var result = ((OkObjectResult)controller.TODO2.Result).Value as TODO3;
+     dbContext.ChangeTracker.Clear();
+
+     // Assert - Response
+     result.ShouldNotBeNull();
+     TODO4
+     // Assert - Database
+     var storedEntity = dbContext.TODO5;
+     storedEntity.ShouldNotBeNull();
+     TODO6
+   }
+   ```
+2. to 5. replace TODO1, TODO2, TODO3, and TODO4 following the guidelines from section 2a.
+6. Replace TODO5 with a query that will retrieve any changed data from the database. If multiple entities are changed define additional variables as needed.
+7. Replace TODO6 with assertions that will validate the correctness of the persisted information. Since you will be working with domain classes, add new properties as needed and use the IDE to define them in the class.
+
+**Important**: We should take our time completing steps 2 through 7. The goal is to understand the requirement and, in the case of commands, the information the user is expecting the system to store.
 
 ## 3. Expanding `Tutor.MODULE_NAME.API`
 TODO
