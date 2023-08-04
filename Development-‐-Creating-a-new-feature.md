@@ -115,18 +115,61 @@ Command tests are related to operations that change the system's state (e.g., cr
    ```
 2. to 5. replace TODO1, TODO2, TODO3, and TODO4 following the guidelines from section 2a.
 6. Replace TODO5 with a query that will retrieve any changed data from the database. If multiple entities are changed define additional variables as needed.
-7. Replace TODO6 with assertions that will validate the correctness of the persisted information. Since you will be working with domain classes, add new properties as needed and use the IDE to define them in the class.
+7. Replace TODO6 with assertions that will validate the correctness of the persisted information. Since you will be working with domain classes, you might want to:
+   1. Add new properties as needed and use the IDE to define them in the class. *Ensure the property setters are private by default*.
+   2. Define new domain classes that will be used by our main entity. When necessary, define new `Dto` classes to match the new domain classes.
 
 **Important**: We should take our time completing steps 2 through 7. The goal is to understand the requirement and, in the case of commands, the information the user is expecting the system to store.
 
-## 3. Expanding `Tutor.MODULE_NAME.API`
-TODO
+## 2. Defining the end-to-end data flow
+Starting from the test, we can implement the whole application data flow. To do that, we need to setup the controller, service, and repository.
 
-## 4. Expanding `Tutor.MODULE_NAME.Core`
-TODO
+### 2a. Defining the controller
+Proceed with the following steps:
 
-## 5. Expanding `Tutor.MODULE_NAME.Infrastructure`
-TODO
+1. Find the `Tutor.API/Controllers/ROLE/USE_CASE_GROUP/NAMEController.cs` and define the following code:
+   ```
+   [TODO1]
+   public ActionResult METHOD_HEADER
+   {
+     var result = _NAMEService.TODO2;
+     return CreateResponse(result);
+   }
+   ```
+2. Replace TODO1 with an appropriate HTTP method and possible path extension. The `METHOD_HEADER` should be defined during the previous step.
+3. Replace TODO2 with an appropriate service method call, including the parameters we expect the service to accept. Use the IDE to generate the method.
 
-## 6. Resolve any remaining TODO comments
-Search and resolve.
+### 2b. Defining the service
+Proceed with the following steps:
+
+1. Find the `Tutor.MODULE.Core/UseCases/USE_CASE_GROUP/NAMEService.cs` and use the IDE to generate the non-implemented interface method.
+2. Use one or more repositories to load the data required to complete the service operation. Use the IDE to generate any methods on the repository interface. When necessary, use `MapToDomain` from the parent class to change the input DTO into a domain object.
+3. Implement business logic that manipulates the loaded data. When necessary, expand the domain and DTO classes.
+4. For commands, use the repository methods to save the changed data. Make sure you call `_unitOfWork.Save();` in the end to actually send the changes to the database.
+5. Build the response using `MapToDto` from the parent class.
+
+## 2c. Defining the repository
+When we expand the repository interface (e.g., as part of step 2b-2), we need to define these methods in the implementation (`Tutor.MODULE.Infrastructure/Database/Repositories`).
+
+## 3. Updating the database and test data
+The next step is to update the database to create tables for our additions to the domain layer. We run the following commands:
+```
+Add-Migration -Name MIGRATION_NAME -Context MODULEContext -Project Tutor.MODULE.Infrastructure -StartupProject Tutor.API
+Update-Database -Context MODULEContext -Project Tutor.MODULE.Infrastructure -StartupProject Tutor.API
+```
+where the `MIGRATION_NAME` should not clash with earlier migration names. Alternatively, you can `drop cascade` the module schema (e.g., through `PgAdmin`), recreate it and name the initial migrations `Init`.
+
+For the test database, we simply destroy the test database (it will be recreated by the tests). 
+
+Finally, we can define SQL scripts that will prepare the testing database in `Tutor.MODULE.Tests/TestData`.
+
+With this step complete, the tests we initially built should pass (after any bug fixes). Make sure you run all tests to ensure that the earlier code still works.
+
+## 4. Refactor
+We can commit everything we have built and proceed to improve our code's maintainability. You might want to:
+
+1. Define additional test cases to ensure good code coverage (use ReSharper to examine coverage information). This step is especially important when the design you envisioned during test writing has changed significantly.
+2. Refactor the production code. For example, migrate logic from the service classes to the domain classes where applicable.
+3. Resolve any remaining TODO comments left in the generated code. For example, remove the generated methods that are not useful for your use case.
+
+Once we are done refactoring we should run all the tests to ensure they still pass. We can then commit the changes. At this point your feature branch is ready for a pull request and a code review from your peer.
