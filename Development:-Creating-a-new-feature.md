@@ -3,16 +3,16 @@ This page presents a list of steps for supporting a new feature. We focus on the
 The guidelines assume that all modules required to support the feature are set up. If you need to create a new module, follow [Creating a new module](https://github.com/Clean-CaDET/tutor/wiki/Development:-Creating-a-new-module).
 
 Starting from the `src` folder, we observe:
-- The `BuildingBlocks` directory, which contains the common classes used by most modules. When supporting a new use case, we do not modify this directory.
-- The `Modules` directory, which contains one subdirectory for each module. When expanding a module's capabilities, we focus on the subdirectory that defines that module.
-- The `Tutor.API` project, which contains Controller classes that invoke module services. When supporting a new use case, we define the needed controller classes in this project.
-- The `Tutor.Architecture.Tests` project, which contains automated tests that ensure the architectural conventions are adhered to. When introducing a new module, we do not modify this project (but we run its tests).
+- The `BuildingBlocks` directory, which contains the common classes used by most modules. When creating a new feature, we do not modify this directory.
+- The `Modules` directory, which contains one subdirectory for each module. When defining a new feature, we focus on the subdirectory that defines the main module that supports the feature.
+- The `Tutor.API` project, which contains Controller classes that invoke module services. When creating a new feature, we define the needed controller classes in this project.
+- The `Tutor.Architecture.Tests` project, which contains automated tests that ensure the architectural conventions are adhered to. When introducing a new feature, we do not modify this project (but we run its tests).
 
 **Important**: When in doubt on how to complete a specific step, consult existing modules.
 
 # Supporting completely new features
 
-The following steps can be executed in any order when you gain experience with the solution's structure. However, we recommend following the listed order at first, as it adheres to TDD best practices and helps create a better feature design.
+Before starting to work on the code, we must complete step 0 defined below. The steps that follow can be executed in any order when you gain experience with the solution's structure. However, we recommend following the listed order at first, as it adheres to TDD best practices and helps create a better feature design.
 
 ## 0. Decompose the envisioned feature into small user stories.
 
@@ -24,6 +24,20 @@ Before doing any coding, it is vital to decompose the work into small, end-to-en
 2. If the work presumes novel technical concerns (e.g., security, communication with external systems), it is helpful to create a sequence diagram that starts at the coordinating service class (which will eventually be placed in the `Module.Core.UseCases` namespace) and explains the coordination between the domain objects and infrastructure services.
 
 Regardless, we start development using the smallest and simplest user story to set up the end-to-end class interaction.
+
+## 1. Generating a new feature
+We created a simple code generator to support developing a new feature. Through an interactive console UI, it collects the following input information:
+* The **role** of the user that will invoke the new feature, used for positioning the Controller.
+* The primary **module** that will support the new feature, used for positioning most of the files.
+* The **use case group** that the new feature expands, used for positioning most of the files.
+* The **type of service** (CRUD or basic), used for generating the starting code.
+* The primary **entity name**, used for naming all files and code identifiers.
+
+The output is a set of generated classes that are integrated into the project. These include the Controller, Dto, Service interface, Service implementation, Domain class, Repository interface (for basic services), Repository implementation (for basic services), Command tests, and Query tests.
+
+The interactive script activated by running the command `python use-case.py` in the `scripts/codegen` folder. What follows is an image of the script in action.
+
+
 
 ## 1. Defining `Tutor.API` controllers
 We create a controller class that will handle requests from the client application. First we identifying where to place the new controller and then we introduce the starting code. We adhere to the following algorithm:
